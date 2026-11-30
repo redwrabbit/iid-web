@@ -393,7 +393,7 @@ h1{letter-spacing:-.01em}
 
 .home{min-height:calc(100dvh - var(--top-h));display:flex;flex-direction:column;background:var(--paper);color:var(--ink)}
 .home[hidden]{display:none}
-.home__grid{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:24px;padding-bottom:24px}
+.home__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:24px;padding-bottom:24px}
 .home h1{color:var(--ink);font-size:clamp(28px,min(5.2vw,8vh),56px);margin-bottom:22px}
 .home .lead{color:var(--muted);max-width:640px;margin-bottom:32px;font-size:clamp(16px,min(1.6vw,2.2vh),18px)}
 .home__go{display:flex;flex-wrap:wrap;gap:12px}
