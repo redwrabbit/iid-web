@@ -39,6 +39,11 @@ export default function Page() {
             <p>
               저는 대기업과 스타트업을 오가며 채용부터 구조조정, M&amp;A까지 HR의 전 주기를 직접 경험했습니다. 저는 HR이 단순히 제도와 문서를 만드는 일이 아니라, 비즈니스와 사람 사이에서 실제로 작동하는 의사결정과 실행 구조를 설계하는 일이라고 믿습니다. 좋은 조직은 제도만으로 만들어지지 않습니다. 현장의 운영과 결정 순간에서 답이 만들어지고, 그 순간을 함께하는 것이 저의 역할입니다.
             </p>
+            <ul className="ab-stats">
+              <li><strong>14년</strong><span>HR 외길 경력</span></li>
+              <li><strong>7곳</strong><span>대기업·스타트업 경험</span></li>
+              <li><strong>전 주기</strong><span>채용·구조조정·M&amp;A</span></li>
+            </ul>
           </article>
           <aside className="career-side" aria-label="약력">
             <ul className="career">
