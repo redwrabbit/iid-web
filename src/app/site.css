@@ -907,3 +907,8 @@ a.home__next-item{flex:none;display:inline-flex;align-items:center;justify-conte
 @media (min-width:761px){
   .site-root .mnav{display:none}
 }
+
+.floating-ask{position:fixed;right:24px;bottom:24px;z-index:30;display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:var(--ink);border:2px solid var(--ink);border-radius:999px;box-shadow:var(--shadow-pop);font:700 15px var(--serif);padding:14px 22px;text-decoration:none;touch-action:manipulation}
+.floating-ask:active{transform:translate(1px,1px)}
+@media (hover:hover) and (pointer:fine){.floating-ask:hover{background:var(--ink);color:var(--paper)}}
+@media (max-width:760px){.floating-ask{right:16px;bottom:16px;padding:12px 18px;font-size:14px}}

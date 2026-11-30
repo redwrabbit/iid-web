@@ -5,6 +5,7 @@ import "pretendard/dist/web/variable/pretendardvariable.css";
 import "./globals.css";
 import "./site.css";
 import SiteHeader from "@/components/site/SiteHeader";
+import FloatingAskButton from "@/components/site/FloatingAskButton";
 
 const notoSerif = Noto_Serif_KR({
   variable: "--font-serif",
@@ -50,7 +51,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className={`${notoSerif.variable} ${wantedSans.variable} h-full`}>
       <body className="h-full flex flex-col bg-white text-[#111111] font-sans antialiased">
         <SiteHeader />
-        <main className="flex-1 flex flex-col min-h-0 overflow-auto">{children}</main>
+        <main className="flex-1 flex flex-col min-h-0 overflow-auto">
+          {children}
+          <FloatingAskButton />
+        </main>
       </body>
     </html>
   );
