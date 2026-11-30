@@ -29,6 +29,10 @@ export default async function AskPage() {
           <div className="gate__inner">
             <Image src="/iid-character.png" alt="이드(iid) 캐릭터" width={240} height={240} className="gate__mascot" />
             <p className="gate__bubble">궁금한 게 있으면 편하게 물어보세요. 로그인하면 바로 질문할 수 있어요.</p>
+            <ol className="gate__steps">
+              <li><span>1</span>로그인 후 질문을 남겨요</li>
+              <li><span>2</span>이드가 직접 확인하고 답해요</li>
+            </ol>
             <Link href="/login" className="go go--orange">
               로그인 / 가입
             </Link>
