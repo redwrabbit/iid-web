@@ -162,8 +162,8 @@ export default async function Page() {
             <tbody>
               {addons.map((p) => (
                 <tr key={p.name}>
-                  <th scope="row">{p.name}</th>
-                  <td>{p.body}</td>
+                  <th scope="row"><span className="ptable__chip ptable__chip--sm">{p.name}</span></th>
+                  <td><span className="ptable__chip ptable__chip--sm">{p.body}</span></td>
                   <td>{p.period || "—"}</td>
                   <td className="ptable__price">별도 문의</td>
                 </tr>
