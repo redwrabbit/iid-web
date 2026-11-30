@@ -18,6 +18,34 @@ function SecHead({ title, lead }: { title: string; lead: string }) {
   );
 }
 
+function CtaStrip({ text }: { text: string }) {
+  return (
+    <div className="cta-strip">
+      <p>{text}</p>
+      <Link href="/ask" className="btn">무료 상담 신청</Link>
+    </div>
+  );
+}
+
+const FAQ = [
+  {
+    q: "비용은 어떻게 산정되나요?",
+    a: "조직 규모와 상황에 따라 맞춤으로 산정합니다. 정확한 견적은 상담 후 안내해드리며, 표에 나온 플랜들은 모두 별도 문의 기준입니다.",
+  },
+  {
+    q: "어떤 규모의 조직에 적합한가요?",
+    a: "스타트업부터 대기업까지 조직 성장 단계에 맞춰 플랜을 조정합니다. 가볍게 시작하는 Entry부터 전담 인력처럼 상주하는 Fractional CHRO까지 폭넓게 대응합니다.",
+  },
+  {
+    q: "진행 기간은 얼마나 걸리나요?",
+    a: "기본 플랜은 3개월 단위로 진행하며, 필요에 따라 연장하거나 Fractional CHRO 형태로 전환할 수 있습니다.",
+  },
+  {
+    q: "꼭 대면으로 진행해야 하나요?",
+    a: "Entry 플랜은 비대면(메신저·메일)만으로도 진행 가능합니다. Basic 이상 플랜은 월 1회 이상의 대면 미팅을 포함합니다.",
+  },
+];
+
 export default async function Page() {
   const { plans, hrAreas, extAreas } = await getSiteData();
   const mainPlans = plans.filter((p) => p.size !== "half");
@@ -31,6 +59,7 @@ export default async function Page() {
           <nav className="anav" aria-label="이 페이지의 내용">
             <a href="#orgs">함께하는 조직</a>
             <a href="#services">서비스 · 플랜</a>
+            <a href="#faq">자주 묻는 질문</a>
             <a href="#approach">차별성</a>
           </nav>
         </div>
@@ -57,6 +86,7 @@ export default async function Page() {
               </details>
             ))}
           </div>
+          <CtaStrip text="우리 조직은 어떤 상황에 가까운지 고민되신다면, 바로 이야기 나눠보세요." />
         </section>
 
         {/* 2. 서비스 + 플랜 */}
@@ -140,6 +170,20 @@ export default async function Page() {
               ))}
             </tbody>
           </table>
+          <CtaStrip text="어떤 플랜이 맞을지 잘 모르겠다면, 상담하면서 같이 찾아봐요." />
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="wrap sec">
+          <SecHead title="자주 묻는 질문" lead="상담 전에 많이 궁금해하시는 내용을 먼저 정리했습니다." />
+          <div className="faq">
+            {FAQ.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </section>
 
         {/* 3. 차별성 */}
