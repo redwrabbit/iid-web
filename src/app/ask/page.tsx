@@ -3,6 +3,13 @@ import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import AskThread, { type Question, type MessageReply } from "./AskThread";
 import AdminInboxChat, { type AdminQuestion } from "./AdminInboxChat";
+import SiteBottomBar from "@/components/site/SiteBottomBar";
+
+const SAMPLE_QUESTIONS = [
+  "스타트업인데 인사 담당자가 없어요. 어디서부터 시작해야 할까요?",
+  "구조조정을 해야 할 것 같은데, 어떻게 접근해야 하나요?",
+  "성과 평가 기준이 없어서 늘 뒷말이 나와요. 어떻게 잡아야 할까요?",
+];
 
 const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL;
 
@@ -25,8 +32,15 @@ export default async function AskPage() {
             <Link href="/login" className="go go--orange">
               로그인 / 가입
             </Link>
+            <p className="gate__samples-label">이런 질문은 어떠세요?</p>
+            <ul className="gate__samples">
+              {SAMPLE_QUESTIONS.map((q) => (
+                <li key={q}>{q}</li>
+              ))}
+            </ul>
           </div>
         </div>
+        <SiteBottomBar />
       </div>
     );
   }
