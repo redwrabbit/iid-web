@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import SiteBottomBar from "@/components/site/SiteBottomBar";
+import { experience } from "@/content/services";
+import { getSiteData } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "HR Problem Solver iid · 조직과 사람에 대한 의사결정을 도와줍니다",
   description: "이드(iid)의 HR 자문·컨설팅. 서비스, HR 아티클/자료, 질문/상담.",
 };
 
-export default function Home() {
+export default async function Home() {
+  const { hrAreas } = await getSiteData();
   return (
     <div className="site-root site-flex">
       <div className="home">
@@ -53,6 +57,22 @@ export default function Home() {
             </ul>
           </div>
         </div>
+
+        <section className="wrap sec home__services">
+          <div className="sec-head">
+            <h2 className="h2 h2--xl">자문 · 컨설팅 서비스</h2>
+            <p className="sec__lead">{experience.text}</p>
+          </div>
+          <div className="home__svc-grid">
+            {hrAreas.map((a) => (
+              <div key={a.name} className="home__svc">
+                <h3>{a.name}</h3>
+                <p>{a.desc}</p>
+              </div>
+            ))}
+          </div>
+          <Link href="/services" className="btn">서비스 자세히 보기</Link>
+        </section>
 
         <SiteBottomBar />
       </div>
