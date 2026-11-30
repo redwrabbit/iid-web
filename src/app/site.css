@@ -178,6 +178,7 @@ h1 em{font-style:normal;color:var(--ink)}
 .book{padding-bottom:96px}
 .review{max-width:40em;margin:0 0 32px}
 .review p{margin:0 0 1.2em;line-height:1.95}
+.review-quote{margin:28px 0;padding:4px 0 4px 22px;border-left:4px solid var(--orange);font:700 clamp(18px,2vw,21px)/1.6 var(--serif);color:var(--ink)}
 .gate__note{color:var(--muted);margin:0 0 8px;max-width:30em}
 
 
