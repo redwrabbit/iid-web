@@ -5,6 +5,7 @@ import "pretendard/dist/web/variable/pretendardvariable.css";
 import "./globals.css";
 import "./site.css";
 import SiteHeader from "@/components/site/SiteHeader";
+import FloatingAskButton from "@/components/site/FloatingAskButton";
 import ReviewMode from "@/components/review/ReviewMode";
 
 const notoSerif = Noto_Serif_KR({
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main className="relative flex-1 flex flex-col min-h-0 overflow-auto">
           {children}
+          <FloatingAskButton />
           <ReviewMode />
         </main>
       </body>
