@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Noto_Serif_KR } from "next/font/google";
 import localFont from "next/font/local";
 import "pretendard/dist/web/variable/pretendardvariable.css";
 import "./globals.css";
@@ -7,12 +6,6 @@ import "./site.css";
 import SiteHeader from "@/components/site/SiteHeader";
 import FloatingAskButton from "@/components/site/FloatingAskButton";
 import ReviewMode from "@/components/review/ReviewMode";
-
-const notoSerif = Noto_Serif_KR({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
 
 const wantedSans = localFont({
   variable: "--font-display",
@@ -49,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${notoSerif.variable} ${wantedSans.variable} h-full`}>
+    <html lang="ko" className={`${wantedSans.variable} h-full`}>
       <body className="h-full flex flex-col bg-white text-[#111111] font-sans antialiased">
         <SiteHeader />
         <main className="relative flex-1 flex flex-col min-h-0 overflow-auto">
