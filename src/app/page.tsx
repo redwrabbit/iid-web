@@ -38,7 +38,6 @@ export default async function Home() {
                 alt="김동현(이드)"
                 width={220}
                 height={220}
-                quality={100}
               />
               <div>
                 <p className="home__author-name">김동현 · 이드</p>
