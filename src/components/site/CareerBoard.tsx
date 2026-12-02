@@ -1,85 +1,68 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { Company } from "@/content/careers";
 
 type Group = { key: string; title: string; summary: string[]; items: Company[] };
 
-// 대기업 / 스타트업을 나란히 두고, 회사 박스를 누르면 팝업으로 상세 이력을 보여준다.
+// 대기업 / 스타트업을 나란히 두고, 회사 박스를 누르면 같은 카드 안에서 바로 펼쳐진다.
 export default function CareerBoard({ groups }: { groups: Group[] }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [current, setCurrent] = useState<Company | null>(null);
+  const [openName, setOpenName] = useState<string | null>(null);
 
-  function open(c: Company) {
-    setCurrent(c);
-    // 상태 반영 뒤에 연다
-    requestAnimationFrame(() => dialogRef.current?.showModal());
-  }
-  function close() {
-    dialogRef.current?.close();
+  function toggle(name: string) {
+    setOpenName((cur) => (cur === name ? null : name));
   }
 
   return (
-    <>
-      <div className="cb">
-        {groups.map((g) => (
-          <section key={g.key} className={`cb__col cb__col--${g.key}`} aria-labelledby={`cb-${g.key}`}>
-            <h3 id={`cb-${g.key}`} className="cb__title">{g.title}</h3>
-            {g.summary.map((t) => (
-              <p key={t} className="cb__sum">{t}</p>
-            ))}
-            <ul className="cb__list">
-              {g.items.map((c) => (
-                <li key={c.name}>
-                  <button type="button" className="cb__box" onClick={() => open(c)} aria-haspopup="dialog">
-                    <span className="cb__name">{c.name}</span>
-                    <span className="cb__role">{c.role}</span>
-                    <span className="cb__plus" aria-hidden="true">+</span>
+    <div className="cb2">
+      {groups.map((g) => (
+        <section key={g.key} className="cb2__col" aria-labelledby={`cb2-${g.key}`}>
+          <h3 id={`cb2-${g.key}`} className="cb2__title">{g.title}</h3>
+          {g.summary.map((t) => (
+            <p key={t} className="cb2__sum">{t}</p>
+          ))}
+          <div className="cb2__list">
+            {g.items.map((c) => {
+              const open = openName === c.name;
+              return (
+                <div key={c.name} className="cb2__card">
+                  <button
+                    type="button"
+                    className="cb2__head"
+                    onClick={() => toggle(c.name)}
+                    aria-expanded={open}
+                  >
+                    <span className="cb2__head-text">
+                      <span className="cb2__name">{c.name}</span>
+                      <span className="cb2__role">{c.role} · {c.industry}</span>
+                    </span>
+                    <span className="cb2__sign" aria-hidden="true">{open ? "−" : "+"}</span>
                   </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-
-      <dialog
-        ref={dialogRef}
-        className="cm"
-        aria-labelledby="cm-title"
-        onClick={(e) => {
-          if (e.target === dialogRef.current) close();
-        }}
-        onClose={() => setCurrent(null)}
-      >
-        {current && (
-          <div className="cm__inner">
-            <button type="button" className="cm__close" onClick={close} aria-label="닫기">
-              ×
-            </button>
-            <p className="cm__tags">{current.industry} · {current.stage}</p>
-            <h2 id="cm-title" className="cm__title">
-              {current.name}
-              <small>{current.en}</small>
-            </h2>
-            <p className="cm__role">{current.role}</p>
-            <ul className="cm__lines">
-              {current.lines.map(([head, ...subs]) => (
-                <li key={head}>
-                  {head}
-                  {subs.length > 0 && (
-                    <ul>
-                      {subs.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
+                  {open && (
+                    <div className="cb2__body">
+                      <p className="cb2__stage">{c.industry} · {c.stage}</p>
+                      <ul className="cb2__lines">
+                        {c.lines.map(([head, ...subs]) => (
+                          <li key={head}>
+                            {head}
+                            {subs.length > 0 && (
+                              <ul>
+                                {subs.map((t) => (
+                                  <li key={t}>{t}</li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
-                </li>
-              ))}
-            </ul>
+                </div>
+              );
+            })}
           </div>
-        )}
-      </dialog>
-    </>
+        </section>
+      ))}
+    </div>
   );
 }

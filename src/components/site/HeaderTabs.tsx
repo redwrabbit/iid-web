@@ -9,8 +9,10 @@ const TABS = [
   { href: "/services", label: "자문/컨설팅", match: /^\/services/ },
   { href: "/about", label: "이드 소개", match: /^\/about/ },
   { href: "/search", label: "HR 아티클/자료", match: /^\/(search|library)/ },
-  { href: "/ask", label: "질문/상담", match: /^\/ask/ },
 ];
+
+// 모바일 메뉴에는 질문/상담도 일반 탭으로 포함한다 (데스크톱은 별도 pill 버튼으로 뺌).
+const MOBILE_TABS = [...TABS, { href: "/ask", label: "질문/상담", match: /^\/ask/ }];
 
 export default function HeaderTabs() {
   const pathname = usePathname();
@@ -48,7 +50,7 @@ export default function HeaderTabs() {
 
       {open && (
         <nav id="mobile-nav" className="mnav" aria-label="주요 메뉴 (모바일)">
-          {TABS.map((t) => (
+          {MOBILE_TABS.map((t) => (
             <Link key={t.href} href={t.href} aria-current={t.match.test(pathname) ? "page" : undefined}>
               {t.label}
             </Link>
