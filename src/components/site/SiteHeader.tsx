@@ -45,8 +45,10 @@ export default async function SiteHeader() {
           <span className="brand__name">HR Problem Solver</span>
           <span className="brand__mark" translate="no">iid</span>
         </Link>
+        <span className="top__rule" aria-hidden="true" />
         <HeaderTabs />
         <div className="top__auth">
+          <Link className="top__ask" href="/ask">질문 / 상담</Link>
           {isAdmin && (
             <Link className="top__admin" href="/admin">관리자</Link>
           )}

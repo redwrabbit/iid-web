@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import SiteFooter from "@/components/site/SiteFooter";
 import CareerBoard from "@/components/site/CareerBoard";
 import { companies } from "@/content/careers";
@@ -29,46 +30,113 @@ const groups = [
   },
 ];
 
+const CAREER = [
+  { label: "현", name: "티오더 HR Director", cur: true },
+  { label: "전", name: "휴이노 HR 리드", cur: false },
+  { label: "전", name: "클래스101 HR Head", cur: false },
+  { label: "전", name: "야놀자 HRBP Team Lead", cur: false },
+  { label: "전", name: "토스 People Operation Manager", cur: false },
+  { label: "전", name: "현대자동차그룹 기획조정실 인사실", cur: false },
+  { label: "전", name: "현대모비스 글로벌HR기획팀", cur: false },
+];
+
+// 2025년 회고 정리 기준 (본인 제공 자료). 카테고리별 대표 수치 1개 + 보조 수치.
+const BIG_STATS = [
+  { cat: "회사", num: "8개", label: "함께한 회사", sub: "대표 10명 · 산업 13개 · 투자유치 9회" },
+  { cat: "조직", num: "20~858명", label: "조직 규모", sub: "HR 구성원 4~28명 · 세팅 6회" },
+  { cat: "근속", num: "23개월", label: "평균 근속", sub: "리더 83개월 · 실무자 75개월" },
+  { cat: "HR", num: "1,561명", label: "누적 입사", sub: "퇴사 1,039명 · 노무분쟁 13회" },
+  { cat: "채용", num: "102개", label: "채용 포지션", sub: "커피챗 2,000회 · 인터뷰 30,000회" },
+];
+
 export default function Page() {
   return (
     <div className="site-root site-page">
-      <div className="panel panel--sub">
-        <div className="wrap ab-top">
-          <article className="ab ab--intro">
-            <h1 className="h2">HR Problem Solver, 김동현(이드)입니다</h1>
-            <p>
-              저는 대기업과 스타트업을 오가며 채용부터 구조조정, M&amp;A까지 HR의 전 주기를 직접 경험했습니다. 저는 HR이 단순히 제도와 문서를 만드는 일이 아니라, 비즈니스와 사람 사이에서 실제로 작동하는 의사결정과 실행 구조를 설계하는 일이라고 믿습니다. 좋은 조직은 제도만으로 만들어지지 않습니다. 현장의 운영과 결정 순간에서 답이 만들어지고, 그 순간을 함께하는 것이 저의 역할입니다.
-            </p>
-            <ul className="ab-stats">
-              <li><strong>14년</strong><span>HR 외길 경력</span></li>
-              <li><strong>7곳</strong><span>대기업·스타트업 경험</span></li>
-              <li><strong>전 주기</strong><span>채용·구조조정·M&amp;A</span></li>
-            </ul>
-          </article>
-          <aside className="career-side" aria-label="약력">
-            <ul className="career">
-              <li className="career-edu">서울대학교 경영학과 졸업</li>
-              <li><b>現</b> 티오더 HR Director</li>
-              <li><b>前</b> 휴이노 HR 리드</li>
-              <li><b>前</b> 클래스101 HR Head</li>
-              <li><b>前</b> 야놀자 HRBP Team Lead</li>
-              <li><b>前</b> 토스 People Operation Manager</li>
-              <li><b>前</b> 현대자동차그룹 기획조정실 인사실</li>
-              <li><b>前</b> 현대모비스 글로벌HR기획팀</li>
-              <li className="muted">외부 자문: 글로벌창업사관학교 멘토링 (2025년)</li>
-            </ul>
-          </aside>
+      {/* 숫자로 보는 이드 */}
+      <section className="wrap ab2-stats">
+        <p className="ab2-stats__label">숫자로 보는 이드 · 2025년 회고 기준</p>
+        <div className="ab2-stats__grid">
+          {BIG_STATS.map((s) => (
+            <div key={s.cat} className="ab2-stats__item">
+              <p className="ab2-stats__cat">{s.cat}</p>
+              <strong className="ab2-stats__num">{s.num}</strong>
+              <span className="ab2-stats__sub-label">{s.label}</span>
+              <span className="ab2-stats__sub">{s.sub}</span>
+            </div>
+          ))}
         </div>
+      </section>
 
-        <section className="wrap sec">
-          <div className="sec-head">
-            <h2 className="h2 h2--xl">회사별 상세 이력</h2>
-            <p className="sec__lead">회사를 누르면 맡았던 역할과 주요 업무가 팝업으로 열립니다.</p>
+      {/* 프로필 + 회사별 상세 이력 */}
+      <section className="ab2-hero">
+        <aside className="ab2-side">
+          <svg className="ab2-side__arcs" width="360" height="360" viewBox="0 0 360 360" aria-hidden="true">
+            <circle cx="180" cy="180" r="170" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="180" cy="180" r="128" fill="none" stroke="currentColor" strokeWidth="1" opacity=".6" />
+          </svg>
+          <div className="ab2-side__inner">
+            <p className="ab2-side__eyebrow">IID ·</p>
+            <h1 className="ab2-side__title">About <span className="ab2-side__script">iid</span></h1>
+
+            <div className="ab2-side__profile">
+              <Image
+                src="/profile.jpg"
+                alt="김동현(이드)"
+                width={72}
+                height={72}
+                className="ab2-side__photo"
+              />
+              <div>
+                <p className="ab2-side__name">김동현 · 이드</p>
+                <p className="ab2-side__role">HR Problem Solver</p>
+              </div>
+            </div>
+
+            <p className="ab2-side__text">
+              대기업과 스타트업을 오가며 채용부터 구조조정, M&amp;A까지 HR의 전 주기를 직접 경험했습니다. 비즈니스와 사람 사이에서 실제로 작동하는 의사결정과 실행 구조를 설계하는 것이 저의 역할입니다.
+            </p>
+
+            <div className="ab2-side__contact">
+              <a href="mailto:iid.solutor@gmail.com">E-mail <span>iid.solutor@gmail.com</span></a>
+              <a href="https://www.instagram.com/iid_hrer" target="_blank" rel="noopener">Instagram <span>@iid_hrer</span></a>
+            </div>
+
+            <ul className="ab2-side__stats">
+              <li><strong>14년</strong><span>HR 외길 경력</span></li>
+              <li><strong>7곳</strong><span>대기업·스타트업</span></li>
+              <li><strong>전 주기</strong><span>채용 · 구조조정</span></li>
+            </ul>
+
+            <div className="ab2-side__edu">
+              <div>
+                <h2>EDUCATION</h2>
+                <p>서울대 경영학과</p>
+              </div>
+              <div>
+                <h2>외부 자문</h2>
+                <p>글로벌창업사관학교</p>
+              </div>
+            </div>
+
+            <h2 className="ab2-side__work-h">WORK EXPERIENCE</h2>
+            <ul className="ab2-side__career">
+              {CAREER.map((c) => (
+                <li key={c.name}>
+                  <span className={c.cur ? "ab2-side__dot ab2-side__dot--cur" : "ab2-side__dot"}>{c.label}</span>
+                  <span>{c.name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <CareerBoard groups={groups} />
-        </section>
+        </aside>
 
-      </div>
+        <div className="ab2-main">
+          <h2 className="h2 h2--xl">회사별 상세 이력</h2>
+          <p className="sec__lead">회사를 누르면 맡았던 역할과 주요 업무가 열립니다.</p>
+          <CareerBoard groups={groups} />
+        </div>
+      </section>
+
       <SiteFooter />
     </div>
   );
