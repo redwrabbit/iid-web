@@ -187,7 +187,7 @@ export default function SearchPage() {
                 key={item.href}
                 href={item.href}
                 className={`px-4 py-2 text-sm font-semibold ${
-                  item.href === "/search" ? "text-[#FF6A13]" : "text-white/70 hover:text-white"
+                  item.href === "/search" ? "text-[#FF6A13]" : "text-[#FF6A13]/60 hover:text-[#FF6A13]"
                 }`}
               >
                 {item.label}
