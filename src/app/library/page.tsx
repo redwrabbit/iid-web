@@ -23,7 +23,7 @@ export default async function LibraryPage() {
   const libGroups: [string, string[]][] = group(libs, ([g]) => g).map(([g, rows]) => [g, rows.map(([, t]) => t)]);
   const pressGroups = group(press, ([, kind]) => (kind === "칼럼" ? "칼럼" : kind === "강연" ? "강연" : "기사 · 인터뷰"), ["칼럼", "강연", "기사 · 인터뷰"]);
   return (
-    <div className="site-root site-page">
+    <div className="site-root site-page lib-page">
       <div className="panel">
 <div className="wrap page-head">
           <h1 className="h1-sm">HR 아티클 / 자료</h1>
