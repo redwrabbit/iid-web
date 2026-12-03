@@ -2,9 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 const NEXT_STEPS = [
-  { href: "/ask", label: "질문/문의" },
-  { href: "/services", label: "서비스 소개" },
+  { href: "/", label: "Home" },
+  { href: "/services", label: "자문/컨설팅" },
   { href: "/about", label: "이드 소개" },
+  { href: "/search", label: "HR 아티클/자료" },
+  { href: "/ask", label: "질문/상담" },
 ];
 
 // 실제 인스타그램 로고처럼: 브랜드 색 사각 배지 위에 흰 카메라 링+점.
@@ -65,22 +67,24 @@ const CONTACT_LINKS = [
   { href: "https://www.linkedin.com/in/shineastkim/", label: "LinkedIn", variant: "linkedin", icon: <LinkedinIcon /> },
 ];
 
-// 홈 화면 맨 아래와 똑같은 하단 바: 질문/문의·서비스·소개 바로가기 + 연락 아이콘.
-// 사이트 전체(자문/컨설팅, 이드 소개, HR 아티클/자료 등)에서 공통으로 쓴다.
+// 사이트 전체(홈, 자문/컨설팅, 이드 소개, HR 아티클/자료, 질문/상담)에서 공통으로 쓰는
+// 미니멀 다크 푸터. 레퍼런스 사이트의 "맨 밑 설명 + 링크" 구성을 참고했다.
 export default function SiteBottomBar() {
   return (
-    <div className="wrap home__bottom">
-      <div className="home__bottom-col">
-        <div className="home__next-grid" aria-label="어디서부터 시작할까요">
+    <footer className="foot2">
+      <div className="wrap foot2__in">
+        <div className="foot2__brand">
+          <p className="foot2__mark" translate="no">iid</p>
+          <p className="foot2__tag">HR Problem Solver · 김동현</p>
+        </div>
+        <nav className="foot2__nav" aria-label="사이트 바로가기">
           {NEXT_STEPS.map((s) => (
-            <Link key={s.href} href={s.href} className="home__next-item">
+            <Link key={s.href} href={s.href}>
               {s.label}
             </Link>
           ))}
-        </div>
-      </div>
-      <div className="home__bottom-col">
-        <div className="home__contact" aria-label="연락하기">
+        </nav>
+        <div className="foot2__contact" aria-label="연락하기">
           {CONTACT_LINKS.map((c) => (
             <a
               key={c.href}
@@ -88,13 +92,14 @@ export default function SiteBottomBar() {
               target={c.href.startsWith("http") ? "_blank" : undefined}
               rel={c.href.startsWith("http") ? "noopener" : undefined}
               aria-label={c.label}
-              className={`home__contact-item home__contact-item--${c.variant}`}
+              className={`foot2__contact-item foot2__contact-item--${c.variant}`}
             >
               {c.icon}
             </a>
           ))}
         </div>
       </div>
-    </div>
+      <p className="wrap foot2__copy">© {new Date().getFullYear()} iid · 김동현. All rights reserved.</p>
+    </footer>
   );
 }
