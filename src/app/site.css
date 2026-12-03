@@ -410,8 +410,12 @@ h1{letter-spacing:-.01em}
 .home__quotes{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:0}
 .home__quotes li{color:var(--on-dark);border-top:1px solid var(--ink-2);padding:12px 0;font:600 clamp(15px,min(1.5vw,2.1vh),17px)/1.4 var(--sans)}
 
-.home__svc-titles{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.home__svc-titles li{padding:7px 18px;border:1px solid var(--ink-2);border-radius:999px;color:var(--on-dark);font:700 13.5px var(--sans);white-space:nowrap}
+.home__svc-block{margin-top:4px}
+.home__svc-label{margin:0 0 2px;font:700 13px var(--sans);color:var(--orange);letter-spacing:.02em}
+.home__svc-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.home__svc-list li{border-top:1px solid var(--ink-2);padding:11px 0}
+.home__svc-list b{display:block;color:var(--on-dark);font:700 14.5px var(--sans);margin-bottom:2px}
+.home__svc-list span{display:block;color:var(--foot-text);font:500 13px/1.55 var(--sans)}
 
 .foot__h{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
 .foot__qa{color:var(--orange);text-underline-offset:4px}
@@ -453,11 +457,10 @@ h1{letter-spacing:-.01em}
 .site-root .top__login{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--orange);color:var(--ink);font:700 15px var(--sans);text-decoration:none;white-space:nowrap;touch-action:manipulation;transition:background-color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out)}
 .site-root .top__login:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.site-root .top__login:hover{background:var(--accent-ink);color:#fff}}
-.site-root .top__ask{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border-radius:999px;border:1px solid var(--on-dark);background:none;color:var(--on-dark);font:700 15px var(--sans);letter-spacing:.02em;text-decoration:none;white-space:nowrap;touch-action:manipulation;transition:background-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.site-root .top__ask:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}}
+.site-root .top__ask{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border-radius:999px;border:1px solid var(--orange);background:var(--orange);color:var(--ink);font:700 15px var(--sans);letter-spacing:.02em;text-decoration:none;white-space:nowrap;touch-action:manipulation;transition:background-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.site-root .top__ask:hover{background:var(--ink);border-color:var(--on-dark);color:var(--on-dark)}}
 .site-root .top__in{position:relative}
-.site-root .top__rule{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--orange);pointer-events:none}
-@media (max-width:960px){.site-root .top__rule{display:none}}
+.site-root .top__rule{display:none}
 .site-root .top__email{color:var(--foot-text);font-size:12px}
 .site-root .top__admin{color:var(--orange);font:400 15px var(--serif);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .site-root .top__logout{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--foot-mute);border-radius:999px;background:none;color:var(--on-dark);font:400 14px var(--serif);cursor:pointer;touch-action:manipulation;transition:background-color var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out)}
@@ -909,7 +912,7 @@ main{scroll-behavior:smooth}
 .ab2-main .sec__lead{margin:0 0 24px;color:var(--muted);font-size:13.5px;font-weight:600}
 
 .cb2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.cb2__title{margin:0 0 8px;font:800 16px var(--sans);color:var(--ink)}
+.cb2__title{margin:0 0 8px;font:800 16px var(--sans);color:var(--accent-ink)}
 .cb2__sum{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.6}
 .cb2__list{display:flex;flex-direction:column;gap:8px}
 .cb2__card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
@@ -944,6 +947,7 @@ main{scroll-behavior:smooth}
 .svc-page h1,.svc-page .h2,.svc-page .sub{color:var(--on-dark)}
 .svc-page .lead,.svc-page .sec__lead,.svc-page .sub__lead,.svc-page .ab2-main .sec__lead{color:var(--foot-text)}
 .svc-page .sec-head{border-top-color:var(--ink-2)}
+.svc-page .h2--xl::after{width:120px}
 .svc-page .anav a{border-color:var(--ink-2);background:var(--ink-2);color:var(--on-dark)}
 @media (hover:hover) and (pointer:fine){.svc-page .anav a:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}}
 
@@ -956,9 +960,9 @@ main{scroll-behavior:smooth}
 .svc-page .ob__item h3{color:var(--on-dark)}
 .svc-page .ob__item p,.svc-page .ob__body>p{color:var(--foot-text)}
 
-/* 경험과 전문 영역: 오렌지 박스 */
-.svc-page .exp{background:var(--orange);border-color:var(--orange);color:var(--ink)}
-.svc-page .exp__label{color:var(--ink)}
+/* 경험과 전문 영역: 그레이 박스 */
+.svc-page .exp{background:#E4E4E1;border-color:#E4E4E1;color:var(--ink)}
+.svc-page .exp__label{color:var(--accent-ink)}
 .svc-page .exp__chips li{border-color:var(--ink);color:var(--ink)}
 
 /* 서비스 영역: 화이트/오렌지 박스 교차 */
@@ -980,16 +984,28 @@ main{scroll-behavior:smooth}
 .svc-page tr.is-key{background:var(--orange)}
 .svc-page tr.is-key th,.svc-page tr.is-key td,.svc-page tr.is-key .ptable__chip{color:var(--ink)}
 
+/* 추가 서비스: 화이트 박스, 위 플랜 표와 같은 글자 크기 */
+.svc-page .ptable--add{background:var(--paper);border-color:var(--line)}
+.svc-page .ptable--add th,.svc-page .ptable--add td{border-top-color:var(--line);color:var(--ink)}
+.svc-page .ptable--add .ptable__cap{color:var(--ink);background:var(--paper)}
+.svc-page .ptable--add .ptable__chip{color:var(--accent-ink)}
+.svc-page .ptable--add .ptable__chip--sm{font-size:clamp(17px,1.7vw,20px);line-height:1.3}
+
 /* FAQ */
 .svc-page .faq details{background:var(--ink-2);border-color:var(--ink-2)}
 .svc-page .faq summary{color:var(--on-dark)}
 .svc-page .faq p{color:var(--foot-text)}
 
-/* 프로젝트 진행 절차 */
-.svc-page .proc li{background:var(--ink-2);border-top:0;color:var(--on-dark)}
-.svc-page .proc li+li::before{background:var(--orange);color:var(--ink)}
+/* 프로젝트 진행 절차: 폭을 줄이고 박스 안에서 세로 가운데 정렬, 사이에 화살표 */
+.svc-page .proc{max-width:800px;margin-left:auto;margin-right:auto;--proc-gap:44px}
+.svc-page .proc li{background:var(--ink-2);border-top:0;color:var(--on-dark);justify-content:center;padding:22px 16px;min-height:76px}
+.svc-page .proc li+li::before{top:50%;margin-top:-11px;background:var(--orange);color:var(--ink)}
 .svc-page .proc__n{background:var(--orange);color:var(--ink)}
 .svc-page .proc b{color:var(--on-dark)}
+@media (max-width:960px){
+  .svc-page .proc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-page .proc li:nth-child(odd)::before{display:none}
+}
 
 /* 네 가지 원칙: 오렌지/화이트 박스 교차 */
 .svc-page .grp{background:var(--orange);color:var(--ink);border-top:0;border-radius:18px}
@@ -1003,6 +1019,8 @@ main{scroll-behavior:smooth}
 .svc-page .grp .ob[open]>summary::after{background:var(--paper);color:var(--ink)}
 .svc-page .grp .ob__item{border-top-color:rgba(0,0,0,.15)}
 .svc-page .grp .ob__item h3,.svc-page .grp .ob__item p,.svc-page .grp .ob__body>p{color:var(--ink)}
+.svc-page .grp:nth-child(even) .ob>summary{color:var(--accent-ink)}
+.svc-page .grp:nth-child(even) .ob__body>p{color:var(--accent-ink)}
 
 /* CTA + 하단 */
 .svc-page .cta-strip{border-color:var(--ink-2)}

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteBottomBar from "@/components/site/SiteBottomBar";
-import { experience } from "@/content/services";
 import { getSiteData } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -26,11 +25,17 @@ export default async function Home() {
                 <li>“운영은 하고 있는데… 잘하고 있는 걸까?”</li>
                 <li>“잘 뽑은 것 같은데, 왜 자꾸 떠나는 걸까?”</li>
               </ul>
-              <ul className="home__svc-titles">
-                {hrAreas.map((a) => (
-                  <li key={a.name}>{a.name}</li>
-                ))}
-              </ul>
+              <div className="home__svc-block">
+                <p className="home__svc-label">서비스 영역</p>
+                <ul className="home__svc-list">
+                  {hrAreas.map((a) => (
+                    <li key={a.name}>
+                      <b>{a.name}</b>
+                      <span>{a.desc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
             <aside className="home-hero__side">
               <Image
@@ -46,22 +51,6 @@ export default async function Home() {
               <Link href="/about" className="home-hero__more">이드 소개 더 보기 →</Link>
             </aside>
           </div>
-        </section>
-
-        <section className="wrap sec home__services">
-          <div className="sec-head">
-            <h2 className="h2 h2--xl">자문 · 컨설팅 서비스</h2>
-            <p className="sec__lead">{experience.text}</p>
-          </div>
-          <div className="home__svc-grid">
-            {hrAreas.map((a) => (
-              <div key={a.name} className="home__svc">
-                <h3>{a.name}</h3>
-                <p>{a.desc}</p>
-              </div>
-            ))}
-          </div>
-          <Link href="/services" className="btn">서비스 자세히 보기</Link>
         </section>
 
         <SiteBottomBar />

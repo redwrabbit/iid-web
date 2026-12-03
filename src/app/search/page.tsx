@@ -35,6 +35,12 @@ function cleanTitle(title: string) {
   return title.replace(/#[^\s#]+/g, "").trim().replace(/\s{2,}/g, " ");
 }
 
+function sourceColor(source: string) {
+  if (source === "유튜브") return "#E5251B";
+  if (source === "브런치") return "#B84300";
+  return "#9A9A9A";
+}
+
 export default function SearchPage() {
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [query, setQuery] = useState("");
@@ -132,7 +138,7 @@ export default function SearchPage() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
-      <div className="border-b border-black/10 bg-white px-4 sm:px-6 py-5">
+      <div className="border-b border-black/10 bg-white px-4 sm:px-6 py-3">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -146,15 +152,15 @@ export default function SearchPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="이드의 글/영상에 대해 물어보세요… (예: 스톡옵션은 왜 나눠갖는 거라고 했나요?)"
-              className="w-full border border-black/15 rounded-full pl-11 pr-5 py-3 text-sm bg-white text-[#111111] placeholder:text-[#9A9A9A] focus:outline-none focus:ring-2 focus:ring-[#FF6A13]"
+              className="w-full border border-black/15 rounded-full pl-11 pr-5 py-2 text-sm bg-white text-[#111111] placeholder:text-[#9A9A9A] focus:outline-none focus:ring-2 focus:ring-[#FF6A13]"
             />
           </div>
           <button
             type="submit"
-            className="w-12 h-12 shrink-0 rounded-full bg-[#FF6A13] text-white flex items-center justify-center"
+            className="w-9 h-9 shrink-0 rounded-full bg-[#FF6A13] text-white flex items-center justify-center"
             aria-label="검색"
           >
-            <ArrowRight className="w-5 h-5" strokeWidth={2.25} />
+            <ArrowRight className="w-4 h-4" strokeWidth={2.25} />
           </button>
         </form>
       </div>
@@ -296,7 +302,7 @@ export default function SearchPage() {
                         <div className="flex items-center gap-3 sm:contents">
                           <span className="shrink-0 w-[68px] flex items-center gap-1.5">
                             <SourceIcon source={r.post.source} />
-                            <span className="text-[11px] text-[#9A9A9A]">{r.post.source}</span>
+                            <span className="text-[11px] font-medium" style={{ color: sourceColor(r.post.source) }}>{r.post.source}</span>
                           </span>
                           <span className="shrink-0 sm:w-[72px] text-xs text-[#9A9A9A] tabular-nums whitespace-nowrap">
                             {formatDate(r.post.date)}

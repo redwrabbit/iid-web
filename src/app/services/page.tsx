@@ -59,7 +59,7 @@ export default async function Page() {
           <nav className="anav" aria-label="이 페이지의 내용">
             <a href="#orgs">함께하는 조직</a>
             <a href="#services">서비스 · 플랜</a>
-            <a href="#faq">자주 묻는 질문</a>
+            <a href="#faq">F&amp;Q</a>
             <a href="#approach">차별성</a>
           </nav>
         </div>
