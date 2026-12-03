@@ -27,6 +27,14 @@ function CtaStrip({ text }: { text: string }) {
   );
 }
 
+const REFERENCES = [
+  { industry: "물류", items: ["리더십 정기 멘토링", "평가보상 · 조직운영 가이드"] },
+  { industry: "커머스", items: ["채용 컨설팅 및 인재 추천", "규정 · 체계 수립"] },
+  { industry: "F&B", items: ["평가보상제도 수립", "리더십 · 조직문화 가이드"] },
+  { industry: "병원", items: ["평가보상제도 수립", "근로감독 및 이슈 해결 지원"] },
+];
+const REFERENCE_EXT = ["메디컬 플랫폼", "광고", "가구", "물류", "콘텐츠 플랫폼", "AI", "항공", "금융(PE/VC)", "대학"];
+
 const FAQ = [
   {
     q: "비용은 어떻게 산정되나요?",
@@ -61,6 +69,7 @@ export default async function Page() {
             <a href="#services">서비스 · 플랜</a>
             <a href="#faq">F&amp;Q</a>
             <a href="#approach">차별성</a>
+            <a href="#references">레퍼런스</a>
           </nav>
         </div>
 
@@ -217,6 +226,33 @@ export default async function Page() {
                 ))}
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* 업종별 레퍼런스 */}
+        <section id="references" className="wrap sec">
+          <SecHead
+            title="업종별 자문 · 컨설팅 레퍼런스"
+            lead="다양한 업종에서 쌓아온 자문 · 컨설팅 경험입니다."
+          />
+          <div className="svc-grid">
+            {REFERENCES.map((r) => (
+              <article key={r.industry} className="sc">
+                <p className="sc__meta">레퍼런스</p>
+                <h4>{r.industry}</h4>
+                <p>{r.items.join(" · ")}</p>
+              </article>
+            ))}
+            <article className="sc sc--ext">
+              <p className="sc__meta">비정기</p>
+              <h4>기타 업종</h4>
+              <ul>
+                <li>
+                  <b>비정기 프로젝트</b>
+                  <span>{REFERENCE_EXT.join(" · ")}</span>
+                </li>
+              </ul>
+            </article>
           </div>
         </section>
 
