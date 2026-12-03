@@ -12,7 +12,7 @@ export default function FloatingAskButton() {
   return (
     <div className="site-root">
       <Link href="/ask" className="floating-ask" aria-label="질문/상담하기">
-        질문/상담
+        F&amp;Q
       </Link>
     </div>
   );
