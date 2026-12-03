@@ -26,10 +26,11 @@ export default async function Home() {
                 <li>“운영은 하고 있는데… 잘하고 있는 걸까?”</li>
                 <li>“잘 뽑은 것 같은데, 왜 자꾸 떠나는 걸까?”</li>
               </ul>
-              <blockquote className="home__feature-quote">
-                <p>“좋은 제도보다 중요한 것은 지금 우리 조직의 문제를 해결하는 제도입니다.”</p>
-                <cite>월간 인재경영 · HR EXECUTIVE 인터뷰 중</cite>
-              </blockquote>
+              <ul className="home__svc-titles">
+                {hrAreas.map((a) => (
+                  <li key={a.name}>{a.name}</li>
+                ))}
+              </ul>
             </div>
             <aside className="home-hero__side">
               <Image

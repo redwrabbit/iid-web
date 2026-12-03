@@ -48,7 +48,7 @@ export default async function SiteHeader() {
         <span className="top__rule" aria-hidden="true" />
         <HeaderTabs />
         <div className="top__auth">
-          <Link className="top__ask" href="/ask">질문 / 상담</Link>
+          <Link className="top__ask" href="/ask">F&Q</Link>
           {isAdmin && (
             <Link className="top__admin" href="/admin">관리자</Link>
           )}
@@ -58,7 +58,7 @@ export default async function SiteHeader() {
               <LogoutButton />
             </>
           ) : (
-            <Link className="top__login" href="/login">로그인 / 가입</Link>
+            <Link className="top__login" href="/login">Sign in / Login</Link>
           )}
         </div>
       </div>

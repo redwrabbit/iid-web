@@ -51,10 +51,10 @@ export default async function Page() {
   const mainPlans = plans.filter((p) => p.size !== "half");
   const addons = plans.filter((p) => p.size === "half");
   return (
-    <div className="site-root site-page">
+    <div className="site-root site-page svc-page">
       <div className="panel">
         <div className="wrap page-head">
-          <h1 className="h1-sm">자문 / 컨설팅</h1>
+          <h1 className="h1-sm">Service</h1>
           <p className="lead lead--wide">조직의 규모 · 상황 · 니즈에 맞춰 HR 자문과 컨설팅을 설계합니다. 궁금한 부분을 열어 보세요.</p>
           <nav className="anav" aria-label="이 페이지의 내용">
             <a href="#orgs">함께하는 조직</a>

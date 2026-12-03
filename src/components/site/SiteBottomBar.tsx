@@ -3,10 +3,10 @@ import Link from "next/link";
 
 const NEXT_STEPS = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "자문/컨설팅" },
-  { href: "/about", label: "이드 소개" },
-  { href: "/search", label: "HR 아티클/자료" },
-  { href: "/ask", label: "질문/상담" },
+  { href: "/services", label: "Service" },
+  { href: "/about", label: "About iid" },
+  { href: "/search", label: "Library / DB" },
+  { href: "/ask", label: "F&Q" },
 ];
 
 // 실제 인스타그램 로고처럼: 브랜드 색 사각 배지 위에 흰 카메라 링+점.
@@ -33,12 +33,12 @@ function YoutubeIcon() {
   );
 }
 
-// 흰 사각 배지 위에 파란 "in" 글자 — 다른 아이콘들과 비슷한 크기로 꽉 채운다.
+// 다른 아이콘들처럼 브랜드 색 사각 배지 위에 흰 "in" 글자.
 function LinkedinIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="1" y="1" width="22" height="22" rx="5" fill="#ffffff" />
-      <text x="12" y="17" textAnchor="middle" fontSize="15" fontWeight="700" fontFamily="Arial, Helvetica, sans-serif" letterSpacing="-0.5" fill="#007BB6">
+      <rect x="1" y="1" width="22" height="22" rx="5" fill="currentColor" />
+      <text x="12" y="17" textAnchor="middle" fontSize="15" fontWeight="700" fontFamily="Arial, Helvetica, sans-serif" letterSpacing="-0.5" fill="#ffffff">
         in
       </text>
     </svg>

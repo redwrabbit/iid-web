@@ -6,13 +6,13 @@ import { useState } from "react";
 
 const TABS = [
   { href: "/", label: "Home", match: /^\/$/ },
-  { href: "/services", label: "자문/컨설팅", match: /^\/services/ },
-  { href: "/about", label: "이드 소개", match: /^\/about/ },
-  { href: "/search", label: "HR 아티클/자료", match: /^\/(search|library)/ },
+  { href: "/services", label: "Service", match: /^\/services/ },
+  { href: "/about", label: "About iid", match: /^\/about/ },
+  { href: "/search", label: "Library / DB", match: /^\/(search|library)/ },
 ];
 
 // 모바일 메뉴에는 질문/상담도 일반 탭으로 포함한다 (데스크톱은 별도 pill 버튼으로 뺌).
-const MOBILE_TABS = [...TABS, { href: "/ask", label: "질문/상담", match: /^\/ask/ }];
+const MOBILE_TABS = [...TABS, { href: "/ask", label: "F&Q", match: /^\/ask/ }];
 
 export default function HeaderTabs() {
   const pathname = usePathname();

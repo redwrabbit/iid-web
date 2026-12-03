@@ -1,11 +1,19 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import ContentTabs from "@/components/site/ContentTabs";
+import Link from "next/link";
 import { ArrowRight, ChevronLeft, ExternalLink, Search, SlidersHorizontal, X } from "lucide-react";
 import { CATEGORY_LIST, SUBCATEGORY_LIST, Post, SearchIndex } from "@/lib/search";
 import { createClient } from "@/lib/supabase/client";
 import SourceIcon from "@/components/SourceIcon";
+
+// 레벨 1: HR 아티클/자료의 콘텐츠 유형 (기존 상단 탭과 동일한 목적지).
+const LEVEL1 = [
+  { href: "/search", label: "글 · 영상" },
+  { href: "/library#cases", label: "케이스 · 자료" },
+  { href: "/library#press", label: "칼럼 · 강연 · 기사" },
+  { href: "/library#book", label: "도서" },
+];
 
 const MONTHS: Record<string, number> = {
   Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6,
@@ -124,9 +132,6 @@ export default function SearchPage() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
-      <div className="site-root">
-        <ContentTabs />
-      </div>
       <div className="border-b border-black/10 bg-white px-4 sm:px-6 py-5">
         <form
           onSubmit={(e) => {
@@ -159,15 +164,32 @@ export default function SearchPage() {
           showSubColumn ? "lg:grid-cols-[190px_190px_minmax(0,1fr)]" : "lg:grid-cols-[190px_minmax(0,1fr)]"
         }`}
       >
-        <aside className={`${mobileView === "category" ? "block" : "hidden"} lg:block w-full lg:w-auto border-r border-black/10 overflow-y-auto py-4`}>
+        <aside className={`${mobileView === "category" ? "block" : "hidden"} lg:block w-full lg:w-auto bg-[#0E0E0E] overflow-y-auto py-4`}>
           <button
             type="button"
             onClick={() => setMobileView("results")}
-            className="lg:hidden w-full flex items-center gap-1 px-4 pb-2 text-xs text-[#6B6B6B] hover:text-[#B84300]"
+            className="lg:hidden w-full flex items-center gap-1 px-4 pb-2 text-xs text-white/50 hover:text-[#FF6A13]"
           >
             <ChevronLeft className="w-3.5 h-3.5" strokeWidth={2.5} />
             결과로
           </button>
+
+          {/* 레벨 1: 콘텐츠 유형 */}
+          <nav className="flex flex-col pb-3 mb-3 border-b border-white/10">
+            {LEVEL1.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`px-4 py-2 text-sm font-semibold ${
+                  item.href === "/search" ? "text-[#FF6A13]" : "text-white/70 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* 레벨 2: 주제별 카테고리 */}
           {CATEGORY_LIST.map((c) => {
             const count = c === "전체" ? posts?.length ?? 0 : categoryCounts.get(c) ?? 0;
             const active = category === c;
@@ -178,12 +200,12 @@ export default function SearchPage() {
                 onClick={() => selectCategory(c)}
                 className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 text-sm text-left border-l-2 ${
                   active
-                    ? "border-l-[#FF6A13] bg-[rgba(255,106,19,0.08)] text-[#B84300] font-semibold"
-                    : "border-l-transparent text-[#555555] hover:bg-[#F4F4F2] hover:text-[#111111]"
+                    ? "border-l-[#FF6A13] bg-[rgba(255,106,19,0.15)] text-[#FF6A13] font-semibold"
+                    : "border-l-transparent text-white/60 hover:bg-white/5 hover:text-white"
                 }`}
               >
                 <span>{c}</span>
-                <span className="text-[11px] text-[#9A9A9A] tabular-nums">{count}</span>
+                <span className="text-[11px] text-white/30 tabular-nums">{count}</span>
               </button>
             );
           })}

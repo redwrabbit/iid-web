@@ -52,21 +52,6 @@ const BIG_STATS = [
 export default function Page() {
   return (
     <div className="site-root site-page">
-      {/* 숫자로 보는 이드 */}
-      <section className="wrap ab2-stats">
-        <p className="ab2-stats__label">숫자로 보는 이드 · 2025년 회고 기준</p>
-        <div className="ab2-stats__grid">
-          {BIG_STATS.map((s) => (
-            <div key={s.cat} className="ab2-stats__item">
-              <p className="ab2-stats__cat">{s.cat}</p>
-              <strong className="ab2-stats__num">{s.num}</strong>
-              <span className="ab2-stats__sub-label">{s.label}</span>
-              <span className="ab2-stats__sub">{s.sub}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* 프로필 + 회사별 상세 이력 */}
       <section className="ab2-hero">
         <aside className="ab2-side">
@@ -131,6 +116,21 @@ export default function Page() {
         </aside>
 
         <div className="ab2-main">
+          {/* 숫자로 보는 이드 */}
+          <section className="ab2-stats">
+            <p className="ab2-stats__label">숫자로 보는 이드 · 2025년 회고 기준</p>
+            <div className="ab2-stats__grid">
+              {BIG_STATS.map((s) => (
+                <div key={s.cat} className="ab2-stats__item">
+                  <p className="ab2-stats__cat">{s.cat}</p>
+                  <strong className="ab2-stats__num">{s.num}</strong>
+                  <span className="ab2-stats__sub-label">{s.label}</span>
+                  <span className="ab2-stats__sub">{s.sub}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
           <h2 className="h2 h2--xl">회사별 상세 이력</h2>
           <p className="sec__lead">회사를 누르면 맡았던 역할과 주요 업무가 열립니다.</p>
           <CareerBoard groups={groups} />
