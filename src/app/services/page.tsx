@@ -175,7 +175,7 @@ export default async function Page() {
 
         {/* FAQ */}
         <section id="faq" className="wrap sec">
-          <SecHead title="자주 묻는 질문" lead="상담 전에 많이 궁금해하시는 내용을 먼저 정리했습니다." />
+          <SecHead title="F&amp;Q" lead="상담 전에 많이 궁금해하시는 내용을 먼저 정리했습니다." />
           <div className="faq">
             {FAQ.map((f) => (
               <details key={f.q}>

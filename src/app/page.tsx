@@ -47,7 +47,7 @@ export default async function Home() {
               />
               <p className="home-hero__name">김동현 · 이드</p>
               <p className="home-hero__role">HR Problem Solver</p>
-              <p className="home-hero__years">14년 HR 외길 · 대기업·스타트업 7곳</p>
+              <p className="home-hero__years">14년 HR · 대기업·스타트업 7곳</p>
               <Link href="/about" className="home-hero__more">이드 소개 더 보기 →</Link>
             </aside>
           </div>

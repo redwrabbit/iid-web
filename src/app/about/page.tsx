@@ -40,6 +40,15 @@ const CAREER = [
   { label: "전", name: "현대모비스 글로벌HR기획팀", cur: false },
 ];
 
+// 2025년 회고 정리 기준 (본인 제공 자료). 카테고리별 대표 수치 1개 + 보조 수치.
+const BIG_STATS = [
+  { cat: "회사", num: "8개", label: "함께한 회사", sub: "대표 10명 · 산업 13개 · 투자유치 9회" },
+  { cat: "조직", num: "20~858명", label: "조직 규모", sub: "HR 구성원 4~28명 · 세팅 6회" },
+  { cat: "근속", num: "23개월", label: "평균 근속", sub: "리더 83개월 · 실무자 75개월" },
+  { cat: "HR", num: "1,561명", label: "누적 입사", sub: "퇴사 1,039명 · 노무분쟁 13회" },
+  { cat: "채용", num: "102개", label: "채용 포지션", sub: "커피챗 2,000회 · 인터뷰 30,000회" },
+];
+
 export default function Page() {
   return (
     <div className="site-root site-page">
@@ -107,6 +116,20 @@ export default function Page() {
         </aside>
 
         <div className="ab2-main">
+          {/* 숫자로 보는 이드 */}
+          <section className="ab2-stats">
+            <div className="ab2-stats__grid">
+              {BIG_STATS.map((s) => (
+                <div key={s.cat} className="ab2-stats__item">
+                  <p className="ab2-stats__cat">{s.cat}</p>
+                  <strong className="ab2-stats__num">{s.num}</strong>
+                  <span className="ab2-stats__sub-label">{s.label}</span>
+                  <span className="ab2-stats__sub">{s.sub}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
           <h2 className="h2 h2--xl">회사별 상세 이력</h2>
           <p className="sec__lead">회사를 누르면 맡았던 역할과 주요 업무가 열립니다.</p>
           <CareerBoard groups={groups} />
