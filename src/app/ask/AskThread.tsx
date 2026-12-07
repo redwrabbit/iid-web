@@ -806,6 +806,15 @@ export function ReactionTrigger({
 const MAX_FILES = 3;
 const MAX_SIZE = 8 * 1024 * 1024; // 8MB
 
+// Supabase Storage 키는 한글 등 비 ASCII 문자가 섞인 파일명을 거부하는 경우가 있어,
+// 저장 경로에는 안전한 이름만 쓰고 원래 파일명은 attachments.name에 그대로 보존해 화면에 표시한다.
+function safeStorageName(name: string) {
+  const dot = name.lastIndexOf(".");
+  const ext = dot > -1 ? name.slice(dot + 1).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10) : "";
+  const id = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
+  return ext ? `${id}.${ext}` : id;
+}
+
 export function AttachmentView({ a }: { a: Attachment }) {
   if (a.type.startsWith("image/")) {
     return (
@@ -974,7 +983,7 @@ export default function AskThread({
     try {
       attachments = await Promise.all(
         files.map(async (f) => {
-          const path = `${userId}/${Date.now()}-${f.name}`;
+          const path = `${userId}/${Date.now()}-${safeStorageName(f.name)}`;
           const { error: upErr } = await supabase.storage.from("attachments").upload(path, f);
           if (upErr) throw upErr;
           const { data: pub } = supabase.storage.from("attachments").getPublicUrl(path);
