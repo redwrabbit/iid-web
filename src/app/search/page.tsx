@@ -219,7 +219,7 @@ export default function SearchPage() {
                   </span>
                 </button>
                 {expanded && (
-                  <div className="pb-1">
+                  <div className="mx-3 my-2 py-2 px-1 rounded-xl bg-white/[0.04] flex flex-col gap-0.5">
                     <button
                       type="button"
                       onClick={() => {
@@ -228,10 +228,10 @@ export default function SearchPage() {
                         setQuery("");
                         setMobileView("results");
                       }}
-                      className={`w-full flex items-center justify-between gap-2 pl-7 pr-4 py-2 text-[13px] text-left border-l-2 ${
+                      className={`w-full flex items-center justify-between gap-3 px-3 py-2 text-[13px] text-left rounded-lg ${
                         subcategory === ""
-                          ? "border-l-[#FF6A13] bg-[rgba(255,106,19,0.08)] text-[#FF6A13] font-semibold"
-                          : "border-l-transparent text-white/45 hover:bg-white/5 hover:text-white/80"
+                          ? "bg-[rgba(255,106,19,0.14)] text-[#FF6A13] font-semibold"
+                          : "text-white/45 hover:bg-white/5 hover:text-white/80"
                       }`}
                     >
                       <span>전체</span>
@@ -251,10 +251,10 @@ export default function SearchPage() {
                             setQuery("");
                             setMobileView("results");
                           }}
-                          className={`w-full flex items-center justify-between gap-2 pl-7 pr-4 py-2 text-[13px] text-left border-l-2 ${
+                          className={`w-full flex items-center justify-between gap-3 px-3 py-2 text-[13px] text-left rounded-lg ${
                             sActive
-                              ? "border-l-[#FF6A13] bg-[rgba(255,106,19,0.08)] text-[#FF6A13] font-semibold"
-                              : "border-l-transparent text-white/45 hover:bg-white/5 hover:text-white/80"
+                              ? "bg-[rgba(255,106,19,0.14)] text-[#FF6A13] font-semibold"
+                              : "text-white/45 hover:bg-white/5 hover:text-white/80"
                           }`}
                         >
                           <span className="truncate">{s}</span>

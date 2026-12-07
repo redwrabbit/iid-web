@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "pretendard/dist/web/variable/pretendardvariable.css";
+// 전체 글자 포함 Variable 폰트(2MB)를 매 페이지 전부 받는 대신, 실제 쓰인 글자만
+// unicode-range로 쪼개 받는 dynamic subset 버전을 사용해 초기 로딩을 가볍게 한다.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 import "./site.css";
 import SiteHeader from "@/components/site/SiteHeader";
