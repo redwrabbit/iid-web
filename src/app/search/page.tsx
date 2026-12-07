@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ExternalLink, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ExternalLink, Search, SlidersHorizontal, X } from "lucide-react";
 import { CATEGORY_LIST, SUBCATEGORY_LIST, Post, SearchIndex } from "@/lib/search";
 import { createClient } from "@/lib/supabase/client";
 import SourceIcon from "@/components/SourceIcon";
@@ -49,8 +49,8 @@ export default function SearchPage() {
   const [submitted, setSubmitted] = useState("");
   const [userId, setUserId] = useState<string | null>(null);
   const [summary, setSummary] = useState<{ post: Post; qTokens: string[] } | null>(null);
-  // 좁은 화면에서는 카테고리/하위카테고리/결과를 한 번에 하나씩만 보여줍니다 (lg 이상에서는 무시되고 항상 다 보임).
-  const [mobileView, setMobileView] = useState<"category" | "subcategory" | "results">("results");
+  // 좁은 화면에서는 카테고리(하위 카테고리는 그 안에서 아코디언으로 펼침)와 결과를 하나씩만 보여줍니다 (lg 이상에서는 무시되고 항상 다 보임).
+  const [mobileView, setMobileView] = useState<"category" | "results">("results");
 
   useEffect(() => {
     fetch("/data/corpus.json")
@@ -130,11 +130,9 @@ export default function SearchPage() {
     setSubmitted("");
     setQuery("");
     const nextSubs = c !== "전체" ? SUBCATEGORY_LIST[c] || [] : [];
-    setMobileView(nextSubs.length > 0 ? "subcategory" : "results");
+    // 하위 카테고리가 있으면 그 자리에서 아코디언으로 펼쳐 보여주고, 없으면 바로 결과로 이동합니다.
+    setMobileView(nextSubs.length > 0 ? "category" : "results");
   }
-
-  const subs = category !== "전체" ? SUBCATEGORY_LIST[category] || [] : [];
-  const showSubColumn = subs.length > 0;
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
@@ -165,11 +163,7 @@ export default function SearchPage() {
         </form>
       </div>
 
-      <div
-        className={`flex-1 min-h-0 flex lg:grid ${
-          showSubColumn ? "lg:grid-cols-[190px_190px_minmax(0,1fr)]" : "lg:grid-cols-[190px_minmax(0,1fr)]"
-        }`}
-      >
+      <div className="flex-1 min-h-0 flex lg:grid lg:grid-cols-[190px_minmax(0,1fr)]">
         <aside className={`${mobileView === "category" ? "block" : "hidden"} lg:block w-full lg:w-auto bg-[#0E0E0E] overflow-y-auto py-4`}>
           <button
             type="button"
@@ -195,85 +189,85 @@ export default function SearchPage() {
             ))}
           </nav>
 
-          {/* 레벨 2: 주제별 카테고리 */}
+          {/* 레벨 2: 주제별 카테고리 — 선택한 카테고리는 그 자리에서 하위 카테고리를 아코디언으로 펼쳐 보여줍니다 */}
           {CATEGORY_LIST.map((c) => {
             const count = c === "전체" ? posts?.length ?? 0 : categoryCounts.get(c) ?? 0;
             const active = category === c;
+            const cSubs = c !== "전체" ? SUBCATEGORY_LIST[c] || [] : [];
+            const expanded = active && cSubs.length > 0;
             return (
-              <button
-                key={c}
-                type="button"
-                onClick={() => selectCategory(c)}
-                className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 text-sm text-left border-l-2 ${
-                  active
-                    ? "border-l-[#FF6A13] bg-[rgba(255,106,19,0.15)] text-[#FF6A13] font-semibold"
-                    : "border-l-transparent text-white/60 hover:bg-white/5 hover:text-white"
-                }`}
-              >
-                <span>{c}</span>
-                <span className="text-[11px] text-white/30 tabular-nums">{count}</span>
-              </button>
+              <div key={c}>
+                <button
+                  type="button"
+                  onClick={() => selectCategory(c)}
+                  aria-expanded={cSubs.length > 0 ? expanded : undefined}
+                  className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 text-sm text-left border-l-2 ${
+                    active
+                      ? "border-l-[#FF6A13] bg-[rgba(255,106,19,0.15)] text-[#FF6A13] font-semibold"
+                      : "border-l-transparent text-white/60 hover:bg-white/5 hover:text-white"
+                  }`}
+                >
+                  <span>{c}</span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="text-[11px] text-white/30 tabular-nums">{count}</span>
+                    {cSubs.length > 0 && (
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 shrink-0 transition-transform ${expanded ? "rotate-180 text-[#FF6A13]" : "text-white/30"}`}
+                        strokeWidth={2.5}
+                      />
+                    )}
+                  </span>
+                </button>
+                {expanded && (
+                  <div className="pb-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubcategory("");
+                        setSubmitted("");
+                        setQuery("");
+                        setMobileView("results");
+                      }}
+                      className={`w-full flex items-center justify-between gap-2 pl-7 pr-4 py-2 text-[13px] text-left border-l-2 ${
+                        subcategory === ""
+                          ? "border-l-[#FF6A13] bg-[rgba(255,106,19,0.08)] text-[#FF6A13] font-semibold"
+                          : "border-l-transparent text-white/45 hover:bg-white/5 hover:text-white/80"
+                      }`}
+                    >
+                      <span>전체</span>
+                      <span className="text-[11px] text-white/25 tabular-nums">{categoryCounts.get(category) ?? 0}</span>
+                    </button>
+                    {cSubs.map((s) => {
+                      const sCount = subcategoryCounts.get(s) ?? 0;
+                      if (sCount === 0) return null;
+                      const sActive = subcategory === s;
+                      return (
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => {
+                            setSubcategory(s);
+                            setSubmitted("");
+                            setQuery("");
+                            setMobileView("results");
+                          }}
+                          className={`w-full flex items-center justify-between gap-2 pl-7 pr-4 py-2 text-[13px] text-left border-l-2 ${
+                            sActive
+                              ? "border-l-[#FF6A13] bg-[rgba(255,106,19,0.08)] text-[#FF6A13] font-semibold"
+                              : "border-l-transparent text-white/45 hover:bg-white/5 hover:text-white/80"
+                          }`}
+                        >
+                          <span className="truncate">{s}</span>
+                          <span className="text-[11px] text-white/25 tabular-nums shrink-0">{sCount}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             );
           })}
         </aside>
-
-        {showSubColumn && (
-          <aside
-            className={`${mobileView === "subcategory" ? "block" : "hidden"} lg:block w-full lg:w-auto border-r border-black/10 overflow-y-auto py-4`}
-          >
-            <button
-              type="button"
-              onClick={() => setMobileView("category")}
-              className="lg:hidden w-full flex items-center gap-1 px-4 pb-2 text-xs text-[#6B6B6B] hover:text-[#B84300]"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" strokeWidth={2.5} />
-              카테고리
-            </button>
-            <div className="px-4 pb-2 text-[11px] font-semibold text-[#B0B0B0] uppercase tracking-wide">{category}</div>
-            <button
-              type="button"
-              onClick={() => {
-                setSubcategory("");
-                setSubmitted("");
-                setQuery("");
-                setMobileView("results");
-              }}
-              className={`w-full flex items-center justify-between gap-2 px-4 py-2 text-sm text-left border-l-2 ${
-                subcategory === ""
-                  ? "border-l-[#FF6A13] bg-[rgba(255,106,19,0.08)] text-[#B84300] font-semibold"
-                  : "border-l-transparent text-[#555555] hover:bg-[#F4F4F2] hover:text-[#111111]"
-              }`}
-            >
-              <span>전체</span>
-              <span className="text-[11px] text-[#9A9A9A] tabular-nums">{categoryCounts.get(category) ?? 0}</span>
-            </button>
-            {subs.map((s) => {
-              const sCount = subcategoryCounts.get(s) ?? 0;
-              if (sCount === 0) return null;
-              const sActive = subcategory === s;
-              return (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => {
-                    setSubcategory(s);
-                    setSubmitted("");
-                    setQuery("");
-                    setMobileView("results");
-                  }}
-                  className={`w-full flex items-center justify-between gap-2 px-4 py-2 text-sm text-left border-l-2 ${
-                    sActive
-                      ? "border-l-[#FF6A13] bg-[rgba(255,106,19,0.08)] text-[#B84300] font-semibold"
-                      : "border-l-transparent text-[#555555] hover:bg-[#F4F4F2] hover:text-[#111111]"
-                  }`}
-                >
-                  <span className="truncate">{s}</span>
-                  <span className="text-[11px] text-[#9A9A9A] tabular-nums shrink-0">{sCount}</span>
-                </button>
-              );
-            })}
-          </aside>
-        )}
 
         <div className={`${mobileView === "results" ? "block" : "hidden"} lg:block w-full lg:w-auto min-h-0 overflow-y-auto px-4 sm:px-6 py-5`}>
           <div className="max-w-3xl">
