@@ -4,7 +4,7 @@
   --accent:#FF6A13; --accent-ink:#B84300;
   --ink-2:#262626; --dark:#0E0E0E; --on-dark:#FFFFFF; --on-dark-hover:#FFFFFF;
   --foot-text:#D0D0D0; --foot-mute:#9A9A9A;
-  --serif:var(--font-display),"Wanted Sans","Pretendard Variable",Pretendard,system-ui,sans-serif;
+  --serif:"Wanted Sans","Pretendard Variable",Pretendard,system-ui,sans-serif;
   --sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --dur-press:120ms; --dur-hover:150ms; --dur-ui:200ms;

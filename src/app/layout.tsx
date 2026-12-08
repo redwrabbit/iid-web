@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 // 전체 글자 포함 Variable 폰트(2MB)를 매 페이지 전부 받는 대신, 실제 쓰인 글자만
 // unicode-range로 쪼개 받는 dynamic subset 버전을 사용해 초기 로딩을 가볍게 한다.
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+// 제목용 Wanted Sans도 완전판(644KB) 대신 같은 방식으로 글자별로 쪼개진 버전을 사용한다.
+import "wanted-sans/fonts/webfonts/static/split/WantedSans-Regular.css";
 import "./globals.css";
 import "./site.css";
 import SiteHeader from "@/components/site/SiteHeader";
 import FloatingAskButton from "@/components/site/FloatingAskButton";
 import ReviewMode from "@/components/review/ReviewMode";
-
-const wantedSans = localFont({
-  variable: "--font-display",
-  src: "../fonts/WantedSans-Regular.woff2",
-  weight: "400",
-  display: "swap",
-});
 
 const siteUrl = "https://iid-web.vercel.app";
 const title = "iid · HR Problem Solver";
@@ -44,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${wantedSans.variable} h-full`}>
+    <html lang="ko" className="h-full">
       <body className="h-full flex flex-col bg-white text-[#111111] font-sans antialiased">
         <SiteHeader />
         <main className="relative flex-1 flex flex-col min-h-0 overflow-auto">
