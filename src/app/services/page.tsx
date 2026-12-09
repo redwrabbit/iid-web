@@ -230,25 +230,20 @@ export default async function Page() {
             title="업종별 자문 · 컨설팅 레퍼런스"
             lead="다양한 업종에서 쌓아온 자문 · 컨설팅 경험입니다."
           />
-          <div className="svc-grid">
+          <ul className="ref-list">
             {REFERENCES.map((r) => (
-              <article key={r.industry} className="sc">
-                <p className="sc__meta">레퍼런스</p>
-                <h4>{r.industry}</h4>
-                <p>{r.items.join(" · ")}</p>
-              </article>
+              <li key={r.industry}>
+                <span className="ref-list__check" aria-hidden="true">✓</span>
+                <b>{r.industry}</b>
+                <span>{r.items.join(" · ")}</span>
+              </li>
             ))}
-            <article className="sc sc--ext">
-              <p className="sc__meta">비정기</p>
-              <h4>기타 업종</h4>
-              <ul>
-                <li>
-                  <b>비정기 프로젝트</b>
-                  <span>{REFERENCE_EXT.join(" · ")}</span>
-                </li>
-              </ul>
-            </article>
-          </div>
+            <li>
+              <span className="ref-list__check" aria-hidden="true">✓</span>
+              <b>기타 업종</b>
+              <span>비정기 프로젝트 · {REFERENCE_EXT.join(" · ")}</span>
+            </li>
+          </ul>
         </section>
 
         <div className="wrap bento-foot">
