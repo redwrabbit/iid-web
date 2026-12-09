@@ -116,7 +116,7 @@ export default async function Page() {
           </div>
 
           <h3 className="sub">서비스 영역</h3>
-          <div className="svc-grid">
+          <div className="svc-grid svc-grid--areas">
             {hrAreas.map((a) => (
               <article key={a.name} className="sc">
                 <p className="sc__meta">{a.meta}</p>
@@ -124,18 +124,13 @@ export default async function Page() {
                 <p>{a.desc}</p>
               </article>
             ))}
-            <article className="sc sc--ext">
-              <p className="sc__meta">개별 논의</p>
-              <h4>기타 · 확장</h4>
-              <ul>
-                {extAreas.map((a) => (
-                  <li key={a.name}>
-                    <b>{a.name}</b>
-                    <span>{a.desc}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
+            {extAreas.map((a) => (
+              <article key={a.name} className="sc">
+                <p className="sc__meta">개별 논의</p>
+                <h4>{a.name}</h4>
+                <p>{a.desc}</p>
+              </article>
+            ))}
           </div>
 
           <h3 className="sub">서비스 플랜 (예시)</h3>
@@ -159,7 +154,7 @@ export default async function Page() {
                     <span className="ptable__chip">{p.name}</span>
                     {p.sub && <small>{p.sub}</small>}
                   </th>
-                  <td><span className="ptable__chip">{p.body}</span></td>
+                  <td><span className="ptable__chip ptable__chip--body">{p.body}</span></td>
                   <td>{p.period}</td>
                   <td className="ptable__price">별도 문의</td>
                 </tr>
