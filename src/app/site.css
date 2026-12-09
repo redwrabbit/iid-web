@@ -411,13 +411,13 @@ h1{letter-spacing:-.01em}
 .home__quotes li{display:flex;align-items:center;min-height:76px;color:var(--orange);background:var(--ink-2);border-radius:12px;padding:16px 18px;font:600 clamp(14px,min(1.4vw,1.9vh),16px)/1.3 var(--sans)}
 @media (max-width:480px){.home__quotes{grid-template-columns:minmax(0,1fr)}}
 
-.home__svc-block{margin-top:4px;max-width:440px;background:var(--ink-2);border-radius:16px;padding:20px 22px}
-.home__svc-label{margin:0 0 12px;display:flex;align-items:center;gap:10px;font:800 16px var(--sans);color:var(--orange);letter-spacing:.01em}
+.home__svc-block{margin-top:4px;background:var(--paper);border-radius:16px;padding:20px 22px}
+.home__svc-label{margin:0 0 12px;display:flex;align-items:center;gap:10px;font:800 16px var(--sans);color:var(--accent-ink);letter-spacing:.01em}
 .home__svc-label::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;background:var(--orange)}
 .home__svc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .home__svc-list li{padding:0}
-.home__svc-list b{display:block;color:var(--orange);font:700 14px var(--sans);margin-bottom:2px}
-.home__svc-list span{display:block;color:var(--foot-text);font:500 13px/1.6 var(--sans)}
+.home__svc-list b{display:block;color:var(--accent-ink);font:700 14px var(--sans);margin-bottom:2px}
+.home__svc-list span{display:block;color:var(--muted);font:500 13px/1.6 var(--sans)}
 
 .foot__h{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
 .foot__qa{color:var(--orange);text-underline-offset:4px}
@@ -709,8 +709,8 @@ main{scroll-behavior:smooth}
   .exp__chips{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px}
   .exp__chips li{padding:4px 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:700 14.5px var(--sans);white-space:nowrap}
 
-  /* 서비스 영역: 같은 카드 6장, 높이는 글자 양에 맞춰 각자 다르게 */
-  .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+  /* 서비스 영역: 같은 줄의 카드는 높이를 맞춘다 */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
   .svc-grid--areas{grid-template-columns:repeat(4,minmax(0,1fr))}
   .sc{display:flex;flex-direction:column;gap:6px;padding:16px 4px;border-top:2px solid var(--ink);background:none}
   .sc__meta{align-self:flex-start;margin:0;color:var(--accent-ink);font-size:12px;font-weight:700;letter-spacing:.02em}
@@ -737,10 +737,10 @@ main{scroll-behavior:smooth}
   /* 차별성: 같은 톤의 카드, 네 원칙 박스 높이도 맞춘다 */
   .proc{--proc-gap:28px;list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--proc-gap)}
   .proc li{position:relative;display:flex;align-items:center;gap:10px;padding:16px 0 0;border-top:2px solid var(--ink);border-radius:20px;background:none;color:var(--ink)}
-  .proc li+li::before{content:"→" / "";position:absolute;left:calc(var(--proc-gap)/-2 - 1px);top:4px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--orange);font:700 12px var(--sans)}
+  .proc li+li::before{content:"→" / "";position:absolute;left:calc(var(--proc-gap) / -2);transform:translateX(-50%);top:4px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--orange);font:700 12px var(--sans)}
   .proc__n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--ink);font:800 15px var(--sans)}
   .proc b{font:800 clamp(16px,1.7vw,19px) var(--sans)}
-  .grp{background:var(--paper);border-top:2px solid var(--ink);padding:18px 4px 14px;min-height:320px}
+  .grp{background:var(--paper);border-top:2px solid var(--ink);padding:22px 22px 16px;min-height:320px;align-content:start}
   .grp h4{color:var(--ink);font-weight:700}
   .grp__tag{color:var(--accent-ink);font-weight:700}
   .ob--in{border-color:var(--line);background:var(--paper)}
@@ -1015,6 +1015,7 @@ main{scroll-behavior:smooth}
 .svc-page .grp .ob>summary::after{background:var(--ink);color:var(--orange)}
 .svc-page .grp .ob[open]>summary{background:rgba(0,0,0,.12);color:var(--accent-ink)}
 .svc-page .grp .ob[open]>summary::after{background:var(--paper);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.svc-page .grp .ob[open]>summary:hover{background:rgba(0,0,0,.18)}}
 .svc-page .grp .ob__item{border-top-color:rgba(0,0,0,.15)}
 .svc-page .grp .ob__item h3,.svc-page .grp .ob__item p{color:var(--ink)}
 .svc-page .grp .ob__body>p{color:var(--accent-ink)}
