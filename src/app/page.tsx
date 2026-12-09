@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   description: "이드(iid)의 HR 자문·컨설팅. 서비스, HR 아티클/자료, 질문/상담.",
 };
 
+// 홈 화면은 한 줄 요약만 보여준다 (자세한 설명은 /services 참고)
+const SVC_SUMMARY: Record<string, string> = {
+  "멘토링 / 코칭": "리더의 성장을 돕는 맞춤형 멘토링과 코칭",
+  "의사결정 자문 / 조언": "중요한 순간의 판단 부담을 덜어주는 구조적 대안 제시",
+  "강연 / 내부 교육": "현장 문제를 다루는 맞춤형 강연과 내부 교육",
+  "구조조정 컨설팅 / 운영": "갈등 없는 효율화를 위한 인력·리더십 재편 설계",
+  "제도 / 프로세스 컨설팅": "현장에서 실제로 작동하는 채용·평가·보상 제도 정립",
+};
+
 export default async function Home() {
   const { hrAreas } = await getSiteData();
   return (
@@ -31,7 +40,7 @@ export default async function Home() {
                   {hrAreas.map((a) => (
                     <li key={a.name}>
                       <b>{a.name}</b>
-                      <span>{a.desc}</span>
+                      <span>{SVC_SUMMARY[a.name] ?? a.desc}</span>
                     </li>
                   ))}
                 </ul>
