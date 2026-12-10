@@ -361,7 +361,7 @@ h1{letter-spacing:-.01em}
 &{--top-h:64px}
 .brand{display:flex;align-items:baseline;gap:10px}
 .brand__name{font:800 18px/1 var(--sans);color:var(--on-dark);letter-spacing:-.01em;white-space:nowrap}
-.brand__mark{font:800 30px/1 var(--sans);color:var(--orange);letter-spacing:-.02em}
+.brand__mark{font:700 34px/1 'Caveat',cursive;color:var(--orange);letter-spacing:0}
 .top__in{justify-content:space-between}
 .tabs{margin-left:auto}
 
@@ -427,7 +427,7 @@ h1{letter-spacing:-.01em}
   :root{--top-h:112px}
   .top__in{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:8px;gap:2px 8px}
   .brand{flex:1 0 100%}
-  .brand__name{font-size:15px}.brand__mark{font-size:24px}
+  .brand__name{font-size:15px}.brand__mark{font-size:28px}
   .tabs{margin-left:-8px}
   .home-hero__in{grid-template-columns:minmax(0,1fr);gap:20px}
   .home__go{flex-direction:column;align-items:stretch}
@@ -667,9 +667,9 @@ main{scroll-behavior:smooth}
 }
 
 /* 미니멀 다크 푸터: 브랜드 · 사이트 링크 · 연락 아이콘을 한 줄에, 맨 아래 저작권 한 줄. */
-.foot2{background:var(--ink);color:var(--on-dark);border-top:2px solid var(--orange);padding:48px 0 20px}
+.foot2{background:var(--ink);color:var(--on-dark);border-top:2px solid var(--orange);padding:26px 0 20px}
 .foot2__in{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:28px 56px;padding-bottom:28px;border-bottom:1px solid var(--ink-2)}
-.foot2__mark{margin:0;font:800 22px var(--sans);color:var(--orange)}
+.foot2__mark{margin:0;font:700 26px 'Caveat',cursive;color:var(--orange)}
 .foot2__tag{margin:4px 0 0;font:600 13px var(--sans);color:var(--foot-mute)}
 .foot2__nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 .foot2__nav a{text-decoration:none;color:var(--foot-text);font:600 14px var(--sans);min-height:28px;display:inline-flex;align-items:center;transition:color var(--dur-hover) var(--ease-out)}
@@ -686,7 +686,7 @@ main{scroll-behavior:smooth}
 .foot2__contact-item.foot2__contact-item--linkedin{color:#0A66C2}
 .foot2__copy{margin:18px auto 0;font-size:12.5px;color:var(--foot-mute)}
 @media (max-width:760px){
-  .foot2{padding:36px 0 20px}
+  .foot2{padding:24px 0 20px}
   .foot2__in{gap:20px}
 }
 

@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 // 제목용 Wanted Sans도 완전판(644KB) 대신 같은 방식으로 글자별로 쪼개진 버전을 사용한다.
 import "wanted-sans/fonts/webfonts/static/split/WantedSans-Regular.css";
+// "iid" 워드마크 전용 손글씨 서체. unicode-range로 쪼개져 있어 실제로는 라틴 서브셋 하나만 받는다.
+import "@fontsource/caveat/700.css";
 import "./globals.css";
 import "./site.css";
 import SiteHeader from "@/components/site/SiteHeader";
