@@ -117,23 +117,44 @@ export default function Page() {
         </aside>
 
         <div className="ab2-main">
-          {/* 숫자로 보는 이드 */}
-          <section className="ab2-stats">
-            <div className="ab2-stats__grid">
-              {BIG_STATS.map((s) => (
-                <div key={s.cat} className="ab2-stats__item">
-                  <p className="ab2-stats__cat">{s.cat}</p>
-                  <strong className="ab2-stats__num">{s.num}</strong>
-                  <span className="ab2-stats__sub-label">{s.label}</span>
-                  <span className="ab2-stats__sub">{s.sub}</span>
-                </div>
-              ))}
+          <div className="ab2-main__grid">
+            <div className="ab2-main__career">
+              <h2 className="h2 h2--xl">회사별 상세 이력</h2>
+              <p className="sec__lead">회사를 누르면 맡았던 역할과 주요 업무가 열립니다.</p>
+              <CareerBoard groups={groups} />
             </div>
-          </section>
 
-          <h2 className="h2 h2--xl">회사별 상세 이력</h2>
-          <p className="sec__lead">회사를 누르면 맡았던 역할과 주요 업무가 열립니다.</p>
-          <CareerBoard groups={groups} />
+            <aside className="ab2-main__side">
+              {/* 숫자로 보는 이드 */}
+              <section className="ab2-stats">
+                <div className="ab2-stats__grid">
+                  {BIG_STATS.map((s) => (
+                    <div key={s.cat} className="ab2-stats__item">
+                      <p className="ab2-stats__cat">{s.cat}</p>
+                      <strong className="ab2-stats__num">{s.num}</strong>
+                      <span className="ab2-stats__sub-label">{s.label}</span>
+                      <span className="ab2-stats__sub">{s.sub}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <a className="ab2-resume" href="/resume.pdf" target="_blank" rel="noopener">
+                <span className="ab2-resume__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M14 3v5h5" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M8 13h8M8 16.5h8M8 9.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                  </svg>
+                </span>
+                <span className="ab2-resume__text">
+                  <strong>경력서 보기</strong>
+                  <span>새 창에서 전체 이력을 확인하세요</span>
+                </span>
+                <span className="ab2-resume__arrow" aria-hidden="true">↗</span>
+              </a>
+            </aside>
+          </div>
         </div>
       </section>
 
