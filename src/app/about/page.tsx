@@ -14,8 +14,7 @@ const groups = [
     key: "enterprise",
     title: "대기업 주요 이력",
     summary: [
-      "현대자동차그룹과 현대모비스에서 그룹사 단위 인사기획 및 글로벌 HR 제도 개선 프로젝트를 수행했습니다.",
-      "특히 CEO 평가·육성, 글로벌 인사제도 설계, 해외 법인 HR 안정화 등 전사적 HR 의사결정 프로젝트를 수행했습니다.",
+      "인사기획 및 글로벌 HR 업무를 주로 수행했습니다. 특히 CEO 평가/육성, 글로벌 인사제도 설계, 해외법인 HR 안정화 등 전사적 HR 의사결정 프로젝트를 담당했습니다.",
     ],
     items: companies.filter((c) => c.group === "enterprise"),
   },
@@ -23,7 +22,7 @@ const groups = [
     key: "startup",
     title: "스타트업 주요 이력",
     summary: [
-      "토스, 야놀자, 클래스101, 휴이노, 티오더 등에서 Series A~Pre-IPO 단계의 HR을 총괄하며 채용, 조직 운영, 제도 설계, 구조조정, 리더십 육성까지 스타트업 전 주기를 경험했습니다.",
+      "Series A부터 Pre-IPO까지 다양한 단계의 HR을 총괄하며 채용, 조직, 제도, 구조조정, 리더십, 육성까지 스타트업 전 주기를 경험했습니다.",
       "특히 급성장기(10배 이상 규모 확장), 조직 재편, 성과관리 체계 구축, 투자/IPO 대응 등 성장과 위기 국면을 모두 아우르는 HR 의사결정 프로젝트를 리드했습니다.",
     ],
     items: companies.filter((c) => c.group === "startup"),
@@ -43,13 +42,13 @@ const CAREER = [
 // 2025년 회고 정리 기준 (본인 제공 자료). 카테고리별 대표 수치 1개 + 보조 수치.
 // 성격이 비슷한 항목은 하나의 카드로 묶어 8칸으로 구성.
 const BIG_STATS = [
-  { cat: "회사", num: "8개", label: "함께한 회사", sub: "대표 10명 · 산업 13개 · 투자유치 9회 · Seed~Pre-IPO 전 단계" },
-  { cat: "조직", num: "20~1,000명", label: "조직 규모", sub: "HR 구성원 4~28명 (직접관리 기준)" },
-  { cat: "경력", num: "7년", label: "리더 경력", sub: "전체 14년 중 리더로 재직" },
-  { cat: "HR", num: "1,561명", label: "누적 입사", sub: "퇴사 1,039명 · 월평균 입사 19명 · 퇴사 12명" },
-  { cat: "채용", num: "102개", label: "채용 포지션", sub: "직군 12개 · 전 영역 커버" },
-  { cat: "소싱", num: "61%", label: "아웃바운드 비중", sub: "인바운드 39% · 직접채용(시니어·리더) 100명" },
-  { cat: "기획·운영", num: "4개 영역", label: "제도 고도화", sub: "평가제도 8회 · 해외법인 2회 · 핵심가치(MVC) 3회 · 레벨링 3회" },
+  { cat: "회사", num: "8개", label: "함께한 회사", sub: "대표 10명 · 산업 13개 · 투자유치 9회 · Seed~Pre-IPO 전 단계 경험" },
+  { cat: "조직", num: "20~1,000명", label: "조직 규모", sub: "HR 조직 규모는 4~28명 관리" },
+  { cat: "경력", num: "7년", label: "리더 경력", sub: "전체 14년 · 팀장~본부장 다양한 직책 수행" },
+  { cat: "HR", num: "1,561명", label: "누적 입사 · 퇴사 1,039명", sub: "" },
+  { cat: "채용", num: "102개", label: "채용 포지션 · 직군 12개", sub: "" },
+  { cat: "소싱", num: "61%", label: "아웃바운드 비중", sub: "시니어 · 리더급 100여명" },
+  { cat: "제도", num: "6개 영역", label: "평가보상 · 해외법인 운영 · 레벨링 · 핵심가치 수립 · HRIS · AX", sub: "" },
   { cat: "HR 이슈", num: "34건", label: "리스크 대응", sub: "인력효율화 9회 · 근로감독 5회 · 노무분쟁 13회 · 기타조사 7회" },
 ];
 
@@ -137,7 +136,7 @@ export default function Page() {
                       <p className="ab2-stats__cat">{s.cat}</p>
                       <strong className="ab2-stats__num">{s.num}</strong>
                       <span className="ab2-stats__sub-label">{s.label}</span>
-                      <span className="ab2-stats__sub">{s.sub}</span>
+                      {s.sub && <span className="ab2-stats__sub">{s.sub}</span>}
                     </div>
                   ))}
                 </div>
