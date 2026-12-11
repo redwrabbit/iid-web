@@ -917,9 +917,9 @@ main{scroll-behavior:smooth}
 .ab2-main{flex:999 1 560px;min-width:0;padding:48px 44px}
 .ab2-main .sec__lead{margin:0 0 34px;color:var(--muted);font-size:13.5px;font-weight:600}
 
-.ab2-main__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:40px;align-items:start}
-.ab2-main__career{padding-bottom:57px}
-.ab2-main__side{display:grid;gap:28px;position:sticky;top:calc(var(--top-h) + 24px);padding-bottom:18px}
+.ab2-main__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:40px;align-items:stretch}
+.ab2-main__side{padding-bottom:18px}
+.ab2-main__side-sticky{display:grid;gap:28px;position:sticky;top:calc(var(--top-h) + 24px)}
 .ab2-main__side .ab2-stats{padding:0 0 20px;margin-bottom:0}
 .ab2-main__side .ab2-stats__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ab2-main__side .ab2-stats__item{border-right:0;background:#E4E4E1;border:1px solid #DADAD6;border-radius:14px;padding:13px 14px}
@@ -940,7 +940,7 @@ main{scroll-behavior:smooth}
 .cb2__sum{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.7}
 .cb2__list{display:flex;flex-direction:column;gap:18px}
 .cb2__card{position:relative;border:1px solid var(--line);border-radius:12px;overflow:visible;background:#E4E4E1}
-.cb2__head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 16px;background:none;border:0;cursor:pointer;text-align:left;font-family:inherit;touch-action:manipulation}
+.cb2__head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:21.5px 16px;background:none;border:0;cursor:pointer;text-align:left;font-family:inherit;touch-action:manipulation}
 .cb2__head-text{display:flex;flex-direction:column}
 .cb2__name{font:800 14px var(--sans);color:var(--ink)}
 .cb2__role{font:600 11px var(--sans);color:var(--muted);margin-top:1px}
@@ -954,7 +954,8 @@ main{scroll-behavior:smooth}
 
 @media (max-width:960px){
   .ab2-main__grid{grid-template-columns:minmax(0,1fr)}
-  .ab2-main__side{position:static;margin-top:8px}
+  .ab2-main__side{margin-top:8px}
+  .ab2-main__side-sticky{position:static}
   .ab2-main__side .ab2-stats__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:760px){
