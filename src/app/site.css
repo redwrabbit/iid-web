@@ -873,7 +873,10 @@ main{scroll-behavior:smooth}
 .ab2-stats__item{padding-right:16px;border-right:1px solid var(--line)}
 .ab2-stats__item:last-child{border-right:0;padding-right:0}
 .ab2-stats__cat{margin:0 0 2px;font:700 11px var(--sans);color:var(--muted);opacity:.75}
+.ab2-stats__line{display:flex;align-items:baseline;gap:6px;margin:0}
+.ab2-stats__num-label{font:700 11.5px var(--sans);color:var(--muted)}
 .ab2-stats__num{display:block;color:var(--ink);font:800 23px var(--sans);line-height:1.15;margin-bottom:4px}
+.ab2-stats__mid{margin:0 0 4px;font:800 14.5px/1.6 var(--sans);color:var(--ink)}
 .ab2-stats__sub-label{display:block;color:var(--muted);font:600 12px var(--sans);margin-bottom:6px}
 .ab2-stats__sub{display:block;color:var(--muted);opacity:.65;font:600 11px/1.5 var(--sans)}
 

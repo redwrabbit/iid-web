@@ -39,18 +39,19 @@ const CAREER = [
   { label: "전", name: "현대모비스 글로벌HR기획팀", cur: false },
 ];
 
-type StatCard = { cat: string; big: string[]; label?: string; sub?: string };
+type NumLine = { label?: string; value: string };
+type StatCard = { cat: string; lines?: NumLine[]; mid?: string[]; label?: string; sub?: string };
 
-// 2025년 회고 정리 기준 (본인 제공 자료). 카테고리 제목 + 큰 숫자(1개 또는 여러 개) + 보조 설명.
+// 2025년 회고 정리 기준 (본인 제공 자료). 숫자가 있는 값만 크게, 나머지 글자는 작게 표기.
 const BIG_STATS: StatCard[] = [
-  { cat: "회사", big: ["8개"], sub: "대표 10명 · 산업 13개 · 투자 9회 · Seed~Pre-IPO 전 단계" },
-  { cat: "조직 규모", big: ["20~1,000명"], sub: "HR 조직 규모는 4~28명 · 최대 6개팀" },
-  { cat: "리더 경력", big: ["7년"], sub: "전체 14년 · 팀장~본부장 다양한 직책 수행" },
-  { cat: "HR", big: ["입사 1,561명", "퇴사 1,039명"] },
-  { cat: "채용", big: ["직군 12개", "포지션 102개"] },
-  { cat: "소싱", big: ["아웃바운드 61%", "시니어·리더급 100여명"] },
-  { cat: "제도", big: ["평가보상", "해외법인 운영", "레벨링", "핵심가치 수립", "HRIS", "AX"] },
-  { cat: "HR 이슈", big: ["34건"], label: "리스크 대응", sub: "인력효율화 9회 · 근로감독 5회 · 노무분쟁 13회 · 기타조사 7회" },
+  { cat: "회사", lines: [{ value: "8개" }], sub: "대표 10명 · 산업 13개 · 투자 9회 · Seed~Pre-IPO 전 단계" },
+  { cat: "조직 규모", lines: [{ value: "20~1,000명" }], sub: "HR 조직 규모는 4~28명 · 최대 6개팀" },
+  { cat: "리더 경력", lines: [{ value: "7년" }], sub: "전체 14년 · 팀장~본부장 다양한 직책 수행" },
+  { cat: "HR", lines: [{ label: "입사", value: "1,561명" }, { label: "퇴사", value: "1,039명" }] },
+  { cat: "채용", lines: [{ label: "직군", value: "12개" }, { label: "포지션", value: "102개" }] },
+  { cat: "소싱", lines: [{ label: "아웃바운드", value: "61%" }, { label: "시니어·리더급", value: "100여명" }] },
+  { cat: "제도", mid: ["평가보상", "해외법인 운영", "레벨링", "핵심가치 수립", "HRIS", "AX"] },
+  { cat: "HR 이슈", lines: [{ value: "34건" }], label: "리스크 대응", sub: "인력효율화 9회 · 근로감독 5회 · 노무분쟁 13회 · 기타조사 7회" },
 ];
 
 export default function Page() {
@@ -135,9 +136,13 @@ export default function Page() {
                   {BIG_STATS.map((s) => (
                     <div key={s.cat} className="ab2-stats__item">
                       <p className="ab2-stats__cat">{s.cat}</p>
-                      {s.big.map((b) => (
-                        <strong key={b} className="ab2-stats__num">{b}</strong>
+                      {s.lines && s.lines.map((l) => (
+                        <p key={l.value} className="ab2-stats__line">
+                          {l.label && <span className="ab2-stats__num-label">{l.label}</span>}
+                          <strong className="ab2-stats__num">{l.value}</strong>
+                        </p>
                       ))}
+                      {s.mid && <p className="ab2-stats__mid">{s.mid.join(" · ")}</p>}
                       {s.label && <span className="ab2-stats__sub-label">{s.label}</span>}
                       {s.sub && <span className="ab2-stats__sub">{s.sub}</span>}
                     </div>
