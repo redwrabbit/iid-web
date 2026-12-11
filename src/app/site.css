@@ -577,7 +577,7 @@ h1{letter-spacing:-.01em}
 
   /* 클릭하면 열리는 박스 */
   .ob-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-  .ob{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:clip}
+  .ob{position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:visible}
   .ob-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
   .ob>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:14px 18px;min-height:48px;font:700 clamp(15px,1.6vw,17px)/1.4 var(--serif);touch-action:manipulation;
     transition:background-color var(--dur-hover) var(--ease-out)}
@@ -586,13 +586,15 @@ h1{letter-spacing:-.01em}
   .ob[open]>summary{background:var(--orange-soft)}
   .ob[open]>summary::after{transform:rotate(45deg);background:var(--paper);color:var(--ink)}
   @media (hover:hover) and (pointer:fine){.ob>summary:hover{background:var(--orange-soft)}.ob[open]>summary:hover{background:var(--orange-soft)}.ob:not([open])>summary:hover::after{background:var(--ink);color:var(--orange)}}
-  .ob__body{padding:4px 18px 14px;animation:ob-in var(--dur-ui) var(--ease-out) both}
-  .ob__label{margin:6px 0 4px;font:400 13px var(--serif);color:var(--accent-ink)}
+  .ob__body{position:absolute;left:0;right:0;top:100%;margin-top:8px;z-index:30;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px;box-shadow:0 20px 44px rgba(0,0,0,.16);animation:ob-in var(--dur-ui) var(--ease-out) both}
+  .ob__label{margin:6px 22px 4px 0;font:400 13px var(--serif);color:var(--accent-ink)}
   .ob__item{padding:9px 0;border-top:1px solid var(--line)}
   .ob__item:first-of-type{border-top:0}
-  .ob__item h3{margin:0 0 2px;font:700 15.5px/1.4 var(--serif)}
+  .ob__item h3{margin:0 0 2px;font:700 15.5px/1.4 var(--serif);color:var(--ink)}
   .ob__item p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600}
-  .ob__body>p{margin:6px 0 0;color:var(--muted);font-size:13.5px;font-weight:600}
+  .ob__body>p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600;padding-right:22px}
+  .disc__close{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font:400 16px/1 var(--sans);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+  @media (hover:hover) and (pointer:fine){.disc__close:hover{background:var(--orange)}}
 
   /* 일하는 방식 (검정 구간) */
   .band .ob-grid,.band .grp-grid{margin-top:8px}
@@ -850,12 +852,13 @@ main{scroll-behavior:smooth}
 .cta-strip .btn{font:800 15px var(--sans);letter-spacing:.01em}
 
 .faq{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.faq details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--paper)}
+.faq details{position:relative;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--paper)}
 .faq summary{cursor:pointer;list-style:none;font:700 16px var(--serif);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";flex:none;color:var(--accent-ink);font:700 18px var(--serif)}
 .faq details[open] summary::after{content:"–"}
-.faq p{margin:12px 0 0;color:var(--muted);font:500 15px/1.7 var(--sans)}
+.faq__body{position:absolute;left:0;right:0;top:100%;margin-top:8px;z-index:30;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 42px 18px 20px;box-shadow:0 20px 44px rgba(0,0,0,.16);animation:ob-in var(--dur-ui) var(--ease-out) both}
+.faq p{margin:0;color:var(--muted);font:500 15px/1.7 var(--sans)}
 @media (max-width:760px){.cta-strip{flex-direction:column;align-items:stretch;text-align:center}}
 
 .home__services .btn{margin-top:8px}
@@ -933,14 +936,14 @@ main{scroll-behavior:smooth}
 .cb2__title{margin:0 0 8px;font:800 16px var(--sans);color:var(--accent-ink)}
 .cb2__sum{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.6}
 .cb2__list{display:flex;flex-direction:column;gap:8px}
-.cb2__card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.cb2__card{position:relative;border:1px solid var(--line);border-radius:12px;overflow:visible;background:var(--paper)}
 .cb2__head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:none;border:0;cursor:pointer;text-align:left;font-family:inherit;touch-action:manipulation}
 .cb2__head-text{display:flex;flex-direction:column}
 .cb2__name{font:800 14px var(--sans);color:var(--ink)}
 .cb2__role{font:600 11px var(--sans);color:var(--muted);margin-top:1px}
 .cb2__sign{flex:none;width:22px;height:22px;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center;font:800 14px var(--sans)}
-.cb2__body{padding:0 14px 14px;border-top:1px solid var(--line)}
-.cb2__stage{margin:10px 0 6px;font:700 11px var(--sans);color:var(--accent-ink)}
+.cb2__body{position:absolute;left:0;right:0;top:100%;margin-top:6px;z-index:30;padding:12px 38px 14px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 44px rgba(0,0,0,.16);animation:ob-in var(--dur-ui) var(--ease-out) both}
+.cb2__stage{margin:0 0 6px;font:700 11px var(--sans);color:var(--accent-ink)}
 .cb2__lines{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .cb2__lines>li{position:relative;padding-left:1em;font:500 12px/1.55 var(--sans);color:#444}
 .cb2__lines>li::before{content:"–" / "";position:absolute;left:0;color:var(--accent-ink)}
@@ -976,9 +979,6 @@ main{scroll-behavior:smooth}
 .svc-page .ob>summary{color:var(--on-dark)}
 .svc-page .ob[open]>summary{background:var(--orange);color:var(--ink)}
 .svc-page .ob__label{color:var(--orange)}
-.svc-page .ob__item{border-top-color:rgba(255,255,255,.14)}
-.svc-page .ob__item h3{color:var(--on-dark)}
-.svc-page .ob__item p,.svc-page .ob__body>p{color:var(--foot-text)}
 
 /* 경험과 전문 영역: 그레이 박스 */
 .svc-page .exp{background:#E4E4E1;border-color:#E4E4E1;color:var(--ink)}
@@ -1013,7 +1013,6 @@ main{scroll-behavior:smooth}
 /* FAQ */
 .svc-page .faq details{background:var(--ink-2);border-color:var(--ink-2)}
 .svc-page .faq summary{color:var(--on-dark)}
-.svc-page .faq p{color:var(--foot-text)}
 
 /* 프로젝트 진행 절차: 섹션 전체 폭으로 넓게, 박스 안에서 세로 가운데 정렬, 사이에 화살표 */
 .svc-page .proc{--proc-gap:44px}

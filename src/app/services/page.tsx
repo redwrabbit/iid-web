@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/components/site/SiteFooter";
+import Disclosure from "@/components/site/Disclosure";
 import { approach, concerns, cycle, experience } from "@/content/services";
 import { getSiteData } from "@/lib/site-content";
 
@@ -81,18 +82,15 @@ export default async function Page() {
           />
           <div className="ob-grid">
             {concerns.map((c) => (
-              <details key={c.title} className="ob" name="orgs">
-                <summary>{c.title}</summary>
-                <div className="ob__body">
-                  <p className="ob__label">이런 신호가 나타납니다</p>
-                  {c.items.map(([head, body]) => (
-                    <div key={head} className="ob__item">
-                      <h3>{head}</h3>
-                      <p>{body}</p>
-                    </div>
-                  ))}
-                </div>
-              </details>
+              <Disclosure key={c.title} summary={c.title} name="orgs">
+                <p className="ob__label">이런 신호가 나타납니다</p>
+                {c.items.map(([head, body]) => (
+                  <div key={head} className="ob__item">
+                    <h3>{head}</h3>
+                    <p>{body}</p>
+                  </div>
+                ))}
+              </Disclosure>
             ))}
           </div>
           <CtaStrip text="우리 조직은 어떤 상황에 가까운지 고민되신다면, 바로 이야기 나눠보세요." />
@@ -182,10 +180,9 @@ export default async function Page() {
           <SecHead title="F&amp;Q" lead="상담 전에 많이 궁금해하시는 내용을 먼저 정리했습니다." />
           <div className="faq">
             {FAQ.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
+              <Disclosure key={f.q} summary={f.q} className="" panelClassName="faq__body">
                 <p>{f.a}</p>
-              </details>
+              </Disclosure>
             ))}
           </div>
         </section>
@@ -212,12 +209,9 @@ export default async function Page() {
                 <h4>{g.name}</h4>
                 <p className="grp__tag">{g.tagline}</p>
                 {g.items.map((it) => (
-                  <details key={it.title} className="ob ob--in" name={`grp-${g.name}`}>
-                    <summary>{it.title}</summary>
-                    <div className="ob__body">
-                      <p>{it.body}</p>
-                    </div>
-                  </details>
+                  <Disclosure key={it.title} summary={it.title} name={`grp-${g.name}`} className="ob ob--in">
+                    <p>{it.body}</p>
+                  </Disclosure>
                 ))}
               </div>
             ))}
