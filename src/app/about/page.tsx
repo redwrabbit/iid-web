@@ -161,25 +161,27 @@ export default function Page() {
 
               <div>
                 <h2 className="h2 h2--xl">Resume</h2>
-                <a className="ab2-resume" href="/resume.pdf" target="_blank" rel="noopener">
-                  <span className="ab2-resume__icon" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.6" />
-                      <path d="M14 3v5h5" stroke="currentColor" strokeWidth="1.6" />
-                      <path d="M8 13h8M8 16.5h8M8 9.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                  <span className="ab2-resume__text">
-                    <strong>경력서 보기</strong>
-                    <span>새 창에서 전체 이력을 확인하세요</span>
-                  </span>
-                  <span className="ab2-resume__arrow" aria-hidden="true">↗</span>
-                </a>
-                <ul className="ab2-resume__tags">
-                  {RESUME_ROLES.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
+                <div className="ab2-resume-row">
+                  <ul className="ab2-resume__tags">
+                    {RESUME_ROLES.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                  <a className="ab2-resume" href="/resume.pdf" target="_blank" rel="noopener">
+                    <span className="ab2-resume__icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.6" />
+                        <path d="M14 3v5h5" stroke="currentColor" strokeWidth="1.6" />
+                        <path d="M8 13h8M8 16.5h8M8 9.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                    <strong className="ab2-resume__title">
+                      경력서 보기
+                      <span className="ab2-resume__arrow" aria-hidden="true">↗</span>
+                    </strong>
+                    <span className="ab2-resume__desc">새 창에서 전체 이력을 확인하세요</span>
+                  </a>
+                </div>
               </div>
             </aside>
           </div>
