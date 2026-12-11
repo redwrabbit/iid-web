@@ -17,10 +17,12 @@ export default function CareerBoard({ groups }: { groups: Group[] }) {
     <div className="cb2">
       {groups.map((g) => (
         <section key={g.key} className="cb2__col" aria-labelledby={`cb2-${g.key}`}>
-          <h3 id={`cb2-${g.key}`} className="cb2__title">{g.title}</h3>
-          {g.summary.map((t) => (
-            <p key={t} className="cb2__sum">{t}</p>
-          ))}
+          <div className="cb2__intro">
+            <h3 id={`cb2-${g.key}`} className="cb2__title">{g.title}</h3>
+            {g.summary.map((t) => (
+              <p key={t} className="cb2__sum">{t}</p>
+            ))}
+          </div>
           <div className="cb2__list">
             {g.items.map((c) => {
               const open = openName === c.name;

@@ -926,6 +926,7 @@ main{scroll-behavior:smooth}
 @media (hover:hover) and (pointer:fine){.ab2-resume:hover{border-color:var(--orange);background:#FFF6EF}}
 
 .cb2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.cb2__col{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:start}
 .cb2__title{margin:0 0 8px;font:800 16px var(--sans);color:var(--accent-ink)}
 .cb2__sum{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.6}
 .cb2__list{display:flex;flex-direction:column;gap:8px}
@@ -952,6 +953,7 @@ main{scroll-behavior:smooth}
   .ab2-side{padding:40px 24px 32px}
   .ab2-main{padding:36px 24px}
   .ab2-main__side .ab2-stats__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cb2__col{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ───── v5: Service 페이지 — 블랙 바탕 + 오렌지/화이트 박스 ───── */
