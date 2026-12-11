@@ -54,6 +54,15 @@ const BIG_STATS: StatCard[] = [
   { cat: "HR 이슈", lines: [{ value: "34건" }], label: "리스크 대응", sub: "인력효율화 9회 · 근로감독 5회 · 노무분쟁 13회 · 기타조사 7회" },
 ];
 
+// 이력서 1페이지 "핵심 역할과 차별성" 제목 5가지
+const RESUME_ROLES = [
+  "초기세팅 전문가",
+  "급성장 전문가",
+  "턴어라운드 전문가",
+  "리스크관리 전문가",
+  "HR Problem Solver",
+];
+
 export default function Page() {
   return (
     <div className="site-root site-page">
@@ -154,7 +163,7 @@ export default function Page() {
                 <h2 className="h2 h2--xl">Resume</h2>
                 <a className="ab2-resume" href="/resume.pdf" target="_blank" rel="noopener">
                   <span className="ab2-resume__icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                       <path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.6" />
                       <path d="M14 3v5h5" stroke="currentColor" strokeWidth="1.6" />
                       <path d="M8 13h8M8 16.5h8M8 9.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -166,6 +175,11 @@ export default function Page() {
                   </span>
                   <span className="ab2-resume__arrow" aria-hidden="true">↗</span>
                 </a>
+                <ul className="ab2-resume__tags">
+                  {RESUME_ROLES.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ul>
               </div>
             </aside>
           </div>
