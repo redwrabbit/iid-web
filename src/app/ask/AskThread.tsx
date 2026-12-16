@@ -224,8 +224,11 @@ export function serializeEditable(root: HTMLDivElement): string {
         return;
       }
       if (runs.length) flushLine();
+      // div/p 하나는 줄 하나를 나타낸다. 그 안의 <br>이 이미 줄을 끝내놨다면(빈 줄 <div><br></div> 등)
+      // 여기서 또 flush하면 같은 빈 줄이 두 번 찍힌다 — 안에서 아무 줄도 안 끝났을 때만 flush한다.
+      const linesBefore = lines.length;
       el.childNodes.forEach((c) => walk(c, markers));
-      flushLine();
+      if (runs.length || lines.length === linesBefore) flushLine();
       return;
     }
     if (tag === "br") {
@@ -317,6 +320,14 @@ export function RichEditable({
             if (e.shiftKey) document.execCommand("outdent");
             else document.execCommand("indent");
           }
+        }}
+        onPaste={(e) => {
+          // 외부(메모장, 카톡, 워드 등)에서 복사해 올 때 그쪽 리치 서식(HTML)을 그대로 받으면
+          // 단락 사이 빈 줄이 서식상의 여백으로만 표현돼 있어 사라지는 경우가 있다 — 항상 평문으로
+          // 붙여넣어 줄바꿈/빈 줄을 그대로 보존한다.
+          e.preventDefault();
+          const text = e.clipboardData.getData("text/plain");
+          if (text) document.execCommand("insertText", false, text);
         }}
         style={{ minHeight, maxHeight: EDITABLE_MAX_H }}
         className={`text-sm text-[#111111] outline-none overflow-y-auto [&_ul]:list-disc [&_ul]:list-inside [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:list-inside [&_ol]:pl-5 [&_li_ul]:mt-0.5 [&_li_ol]:mt-0.5 ${padClassName}`}
