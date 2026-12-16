@@ -22,7 +22,14 @@ function fmtThreadTime(t: string) {
 
 // 글머리 기호/번호 매기기 줄을 들여쓰기(2칸 = 한 단계)까지 함께 읽는다. 상하위 레벨(하위 글머리 기호)은
 // 줄 앞의 공백 개수로 표현한다 — 저장 형식 자체는 그대로 평문이라 별도 스키마 변경이 필요 없다.
-const LIST_LINE_RE = /^( *)([-*]|\d+\.)\s+(.*)$/;
+// [\s\S]*로 줄바꿈 문자까지 매치되게 한다(dotAll 플래그 대신 — 타깃 환경이 es2018 미만이라 /s를 못 씀):
+// 목록 항목 내용에 LIST_ITEM_BREAK(줄 구분자, 아래 참고)가 섞여 있어도 한 줄로 계속 매치되게 하기 위함.
+const LIST_LINE_RE = /^( *)([-*]|\d+\.)\s+([\s\S]*)$/;
+
+// 목록 항목(li) 안에서 생긴 줄바꿈을 평문 한 줄 속에 보존하기 위한 표시. 저장 형식은 한 줄 = 한 목록
+// 항목이라 진짜 개행(\n)을 쓰면 거기서 목록이 끊겨버리므로, 일반 텍스트에는 나타나지 않는 유니코드
+// 줄 구분자(U+2028)를 대신 심어 두고 그릴 때(renderRichText/richTextToHtml) 다시 줄바꿈으로 되돌린다.
+const LIST_ITEM_BREAK = " ";
 
 type ListLine = { level: number; kind: "bullet" | "number"; content: string };
 
@@ -197,15 +204,20 @@ export function serializeEditable(root: HTMLDivElement): string {
         }
         walk(c, markers, true);
       });
-      lines.push(prefix + renderRuns().trimEnd());
+      // 목록 항목 안에서 생긴 줄바꿈(LIST_ITEM_BREAK)은 trimEnd가 지우면 안 되니, 일반 공백만 다듬는다.
+      let itemText = renderRuns();
+      while (itemText.length && /\s/.test(itemText[itemText.length - 1]) && itemText[itemText.length - 1] !== LIST_ITEM_BREAK) {
+        itemText = itemText.slice(0, -1);
+      }
+      lines.push(prefix + itemText);
       runs = [];
       nestedLists.forEach((nested) => processList(nested, markers, depth + 1));
     });
   }
 
   // insideLi: 목록 항목(li) 안을 걷는 중인지. 우리 저장 형식은 글머리 기호 한 줄에 내용 한 줄만 담을 수
-  // 있어서, li 안에서 줄바꿈(Shift+Enter로 생긴 <br>)을 그대로 줄바꿈 처리하면 그 줄이 목록 밖으로
-  // 튀어나가 버린다 — 그래서 li 안에서는 <br>을 공백으로 뭉갠다.
+  // 있어서, li 안에서 생긴 줄바꿈(Shift+Enter로 생긴 <br>)을 진짜 개행으로 처리하면 그 줄이 목록 밖으로
+  // 튀어나가 버린다 — 그래서 li 안에서는 <br>을 LIST_ITEM_BREAK 표시로 바꿔 같은 줄 안에 보존한다.
   function walk(node: Node, markers: readonly string[], insideLi = false) {
     if (node.nodeType === Node.TEXT_NODE) {
       pushRun(node.textContent || "", markers);
@@ -232,7 +244,7 @@ export function serializeEditable(root: HTMLDivElement): string {
       return;
     }
     if (tag === "br") {
-      if (insideLi) pushRun(" ", []);
+      if (insideLi) pushRun(LIST_ITEM_BREAK, []);
       else flushLine();
       return;
     }
@@ -364,13 +376,26 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
+// 목록 항목 하나의 내용은 LIST_ITEM_BREAK로 여러 문단/빈 줄을 품고 있을 수 있다 — 그 표시를 기준으로
+// 나눠 각각 renderInline으로 그리고 사이에 실제 줄바꿈을 넣는다.
+function renderItemContent(content: string, keyPrefix: string): ReactNode[] {
+  if (!content.includes(LIST_ITEM_BREAK)) return renderInline(content, keyPrefix);
+  const parts = content.split(LIST_ITEM_BREAK);
+  const nodes: ReactNode[] = [];
+  parts.forEach((part, idx) => {
+    if (idx > 0) nodes.push(<br key={`${keyPrefix}-br-${idx}`} />);
+    nodes.push(...renderInline(part, `${keyPrefix}-${idx}`));
+  });
+  return nodes;
+}
+
 function renderListNode(kind: "bullet" | "number", items: ListItemNode[], keyPrefix: string, depth: number): ReactNode {
   const Tag = kind === "bullet" ? "ul" : "ol";
   return (
     <Tag className={`${kind === "bullet" ? "list-disc" : "list-decimal"} list-inside pl-5 ${depth === 0 ? "" : "mt-0.5"}`}>
       {items.map((it, j) => (
         <li key={j}>
-          {renderInline(it.content, `${keyPrefix}-${j}`)}
+          {renderItemContent(it.content, `${keyPrefix}-${j}`)}
           {it.children && renderListNode(it.children.kind, it.children.items, `${keyPrefix}-${j}c`, depth + 1)}
         </li>
       ))}
@@ -395,7 +420,7 @@ export function renderRichText(text: string): ReactNode {
       if (cl.kind === "number" && cl.level === 0 && items.length === 1 && !items[0].children) {
         blocks.push(
           <div key={`h-${key}`} className={`font-bold ${blocks.length ? "mt-3" : ""}`}>
-            {renderInline(items[0].content, `h-${key}`)}
+            {renderItemContent(items[0].content, `h-${key}`)}
           </div>
         );
       } else {
@@ -438,10 +463,15 @@ function inlineToHtml(text: string): string {
   return out;
 }
 
+// renderItemContent의 HTML(고치기 모드) 버전: LIST_ITEM_BREAK 표시를 다시 <br>로 되돌린다.
+function itemContentToHtml(content: string): string {
+  return content.split(LIST_ITEM_BREAK).map((part) => inlineToHtml(part)).join("<br>");
+}
+
 function listNodeToHtml(kind: "bullet" | "number", items: ListItemNode[]): string {
   const tag = kind === "bullet" ? "ul" : "ol";
   return `<${tag}>${items
-    .map((it) => `<li>${inlineToHtml(it.content)}${it.children ? listNodeToHtml(it.children.kind, it.children.items) : ""}</li>`)
+    .map((it) => `<li>${itemContentToHtml(it.content)}${it.children ? listNodeToHtml(it.children.kind, it.children.items) : ""}</li>`)
     .join("")}</${tag}>`;
 }
 
@@ -459,7 +489,7 @@ function richTextToHtml(text: string): string {
       const pos = { i };
       const items = parseListItems(classified, pos, cl.level, cl.kind);
       if (cl.kind === "number" && cl.level === 0 && items.length === 1 && !items[0].children) {
-        blocks.push(`<div>${inlineToHtml(items[0].content)}</div>`);
+        blocks.push(`<div>${itemContentToHtml(items[0].content)}</div>`);
       } else {
         blocks.push(listNodeToHtml(cl.kind, items));
       }
